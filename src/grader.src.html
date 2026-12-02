@@ -117,6 +117,8 @@ header .spacer{flex:1}
 #bank button{text-align:left;font-size:12px;display:flex;gap:6px;align-items:flex-start;white-space:normal}
 #bank button kbd{flex:none}
 .row{display:flex;gap:6px;align-items:center}
+.badge.paper{background:#e7eefb;color:#2f5d8a;font-weight:600}
+.paperbtn.on{background:#e7eefb!important;border-color:#2f5d8a!important;color:#2f5d8a!important}
 .flagbtn.on{background:var(--flag-soft);border-color:var(--flag);color:var(--flag)}
 #panel .foot{border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:6px}
 #panel .foot button{flex:1}
@@ -210,6 +212,7 @@ header .spacer{flex:1}
         <option value="flag" data-i18n="filter.flag"></option>
         <option value="late" data-i18n="filter.late"></option>
         <option value="none" data-i18n="filter.none"></option>
+        <option value="paper" data-i18n="filter.paper"></option>
         <option value="all" data-i18n="filter.all"></option>
       </select>
     </div>
@@ -247,6 +250,7 @@ header .spacer{flex:1}
       </div>
       <div class="row">
         <button id="flagBtn" class="flagbtn"><span data-i18n="panel.flag"></span> <kbd>F</kbd></button>
+        <button id="paperBtn" class="flagbtn paperbtn"><span data-i18n="panel.paper"></span> <kbd>P</kbd></button>
       </div>
     </div>
     <div class="foot">
@@ -324,14 +328,14 @@ en: {
   "home.browserWarn":"This browser can't work with folders. Please open this page in Google Chrome or Microsoft Edge.",
   "home.folder":"Folder: {name}", "home.noFolder":"Folder not chosen yet. You'll be asked once.",
   "home.welcomeTitle":"Welcome!", "home.welcomeStart":"Start by adding the classes you grade.",
-  "home.welcomeBody":"For each class you'll choose a folder on your computer (for example, the class's own folder), and the grader makes a <b>LUNA Assignments</b> folder inside it. For each assignment, put two things from LUNA in that folder: the students' submissions (<b>Batch Download</b>, a .zip file that you need to unzip first) and the grading template (<b>Comment and Grade → Download Format</b>).",
+  "home.welcomeBody":"For each class you'll choose a folder on your computer (for example, the class's own folder), and the grader makes a <b>LUNA Assignments</b> folder inside it. For each assignment, put two things from LUNA in that folder: the students' submissions (<b>Batch Download</b>, a .zip file; the grader unzips it for you) and the grading template (<b>Comment and Grade → Download Format</b>).",
   "home.shotCaption":"On the assignment's page in LUNA: <b>Download</b> (under Batch Download, after clicking “Download all submissions”) and <b>Download Format</b> (under Comment and Grade).",
   "home.stepGuide":"Step-by-step guide", "home.addClasses":"Add classes",
   "privacy.short":"<b>🔒 Everything stays on this computer.</b> Student files and grades are never sent anywhere. The browser locks this page so that it cannot connect to the internet at all, and it works with Wi-Fi turned off.",
   "privacy.more":"More about privacy",
   "as.back":"← Classes", "as.refresh":"Refresh (R)", "as.repick":"Choose a different folder for this class",
   "as.looking":"Looking in “{name}”…", "as.choose":"Choose an assignment (press its number).",
-  "as.empty":"No assignments yet. Put LUNA's downloads into the <b>{luna}</b> folder{inside}: the unzipped Batch Download and the grading template (Download Format). Then press Refresh.",
+  "as.empty":"No assignments yet. Put LUNA's downloads into the <b>{luna}</b> folder{inside}: the Batch Download .zip (no need to unzip it) and the grading template (Download Format). Then press Refresh.",
   "as.inside":" inside <b>{root}</b>",
   "as.zipped":"“{name}” is still zipped. Unzip it (Mac: double-click it; Windows: right-click → Extract All), then press Refresh.",
   "as.downloading":"A download is still in progress ({name}). Press Refresh when it has finished.",
@@ -395,7 +399,7 @@ en: {
   "help.title":"Help",
   "keys.title":"Keyboard shortcuts",
   "keys.pdfNote":"If you click inside a PDF, the PDF viewer takes the keyboard; press <kbd>Esc</kbd> or click the side panel to get the shortcuts back.",
-  "keys.rows":[["<kbd>1</kbd> … <kbd>9</kbd> (start screens)","Choose a class / an assignment"],["<kbd>J</kbd> or <kbd>↓</kbd>","Next student"],["<kbd>K</kbd> or <kbd>↑</kbd>","Previous student"],["<kbd>N</kbd>","Next <i>ungraded</i> student"],["<kbd>→</kbd> / <kbd>←</kbd>","Next / previous file of the same student"],["<kbd>1</kbd> … <kbd>9</kbd>","Quick score"],["<kbd>S</kbd>","Type a score"],["<kbd>C</kbd>","Type a comment"],["<kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>9</kbd>","Add a comment from the bank (works while typing too)"],["<kbd>Enter</kbd> (in score)","Move to the comment box"],["<kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>Enter</kbd>","Save and go to the next student (works while typing)"],["<kbd>Esc</kbd>","Leave the text box so shortcuts work again (twice: back to the assignment list)"],["<kbd>F</kbd>","Flag / unflag this student"],["<kbd>Z</kbd>","Image or Word page: fit to window / actual size"],["<kbd>I</kbd>","Word: show / hide the full formatting details"],["<kbd>W</kbd>","Word: open the student's file in Word"],["<kbd>R</kbd>","Image: rotate 90°"],["<kbd>Space</kbd>","Audio/video: play / pause"],["<kbd>O</kbd>","Open the current file in a new tab"],["<kbd>D</kbd>","Download the current file"],["<kbd>/</kbd>","Search students"],["<kbd>?</kbd>","This list"]],
+  "keys.rows":[["<kbd>1</kbd> … <kbd>9</kbd> (start screens)","Choose a class / an assignment"],["<kbd>J</kbd> or <kbd>↓</kbd>","Next student"],["<kbd>K</kbd> or <kbd>↑</kbd>","Previous student"],["<kbd>N</kbd>","Next <i>ungraded</i> student"],["<kbd>→</kbd> / <kbd>←</kbd>","Next / previous file of the same student"],["<kbd>1</kbd> … <kbd>9</kbd>","Quick score"],["<kbd>S</kbd>","Type a score"],["<kbd>C</kbd>","Type a comment"],["<kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>9</kbd>","Add a comment from the bank (works while typing too)"],["<kbd>Enter</kbd> (in score)","Move to the comment box"],["<kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>Enter</kbd>","Save and go to the next student (works while typing)"],["<kbd>Esc</kbd>","Leave the text box so shortcuts work again (twice: back to the assignment list)"],["<kbd>F</kbd>","Flag / unflag this student"],["<kbd>P</kbd>","Mark / unmark a paper submission (adds “Paper submission” to the comment)"],["<kbd>Z</kbd>","Image or Word page: fit to window / actual size"],["<kbd>I</kbd>","Word: show / hide the full formatting details"],["<kbd>W</kbd>","Word: open the student's file in Word"],["<kbd>R</kbd>","Image: rotate 90°"],["<kbd>Space</kbd>","Audio/video: play / pause"],["<kbd>O</kbd>","Open the current file in a new tab"],["<kbd>D</kbd>","Download the current file"],["<kbd>/</kbd>","Search students"],["<kbd>?</kbd>","This list"]],
   "help.body":`
 <div class="toc"><a href="#h-privacy">Privacy</a><a href="#h-setup">First-time setup</a><a href="#h-download">Downloading from LUNA</a><a href="#h-grading">Grading</a><a href="#h-saving">Sending grades to LUNA</a><a href="#h-trouble">Problems</a></div>
 
@@ -422,9 +426,9 @@ en: {
 __SHOT__
 <ol>
 <li><b>Students' work:</b> under <b>Batch Download</b>, click <b>Download all submissions</b>, then click the <b>Download (date and time)</b> link that appears. You get a <b>.zip</b> file.</li>
-<li><b>Unzip it</b> into the class's <b>LUNA Assignments</b> folder (Mac: double-click the .zip; Windows: right-click → <i>Extract All</i>). The grader can't read the .zip itself.</li>
+<li><b>Save the .zip in the class's <b>LUNA Assignments</b> folder.</b> You don't need to unzip it: the next time you open the class, the grader unzips it for you and deletes the .zip.</li>
 <li><b>Grading template:</b> under <b>Comment and Grade</b>, click <b>Download Format</b> (a file like <code>…assignment_comment_format_250565.xlsx</code>).</li>
-<li><b>Move the template into the unzipped folder</b> from step 2, so everything for the assignment is together.</li>
+<li><b>Save the template in the same LUNA Assignments folder</b> (or inside the assignment's folder). It also lists the students who didn't submit, so you can grade paper submissions.</li>
 </ol>
 
 <h3 id="h-grading">Grading</h3>
@@ -447,12 +451,19 @@ __SHOT__
 <h3 id="h-trouble">If something goes wrong</h3>
 <ul>
 <li><b>“grading template not downloaded yet”</b>: download it with <b>Download Format</b> (step 3 above) and put it in the assignment's folder. Your grades are safe meanwhile.</li>
-<li><b>“still zipped”</b>: unzip the file, then press <b>Refresh</b>.</li>
+<li><b>A zip couldn't be unpacked</b>: the zip is kept; download it again from LUNA and press <b>Refresh</b>.</li>
+<li><b>A student handed in on paper</b>: choose <b>No submission</b> in the list's menu, find the student, and press <kbd>P</kbd> (Paper submission). Then grade as usual.</li>
 <li><b>The browser asks for permission again</b>: this is normal; click <b>Allow</b>.</li>
 <li><b>LUNA rejects the file</b>: make sure you upload the <code>…comment_format_…_GRADED.xlsx</code> file, not the spreadsheet that came inside the zip.</li>
 <li><b>Something looks out of date</b>: reload the page (Mac <kbd>⌘</kbd><kbd>Shift</kbd><kbd>R</kbd>, Windows <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>R</kbd>).</li>
 </ul>`,
-  "help.saveCopy":"Save this page to my computer"
+  "help.saveCopy":"Save this page to my computer",
+  "unzip.working":"Unzipping “{name}”…", "unzip.progress":"Unzipping “{name}”: {i} of {total} files ({pct}%)…",
+  "unzip.done":"Unzipped “{name}” ({n} files) and deleted the zip.", "unzip.failed":"Could not unzip {name}. The zip was kept; try downloading it again.",
+  "panel.paper":"Paper submission", "badge.paper":"PAPER", "meta.paper":"Paper submission", "filter.paper":"Paper submission",
+  "flash.paperOn":"Marked as a paper submission", "flash.paperOff":"Paper submission removed",
+  "stage.paperMark":"Mark as paper submission (P)", "stage.paperYes":"Paper submission", "stage.paperYesHint":"Give the score and comment on the right as usual. “Paper submission” has been added to the comment.", "stage.paperUndo":"Undo paper submission (P)",
+  "side.noRoster":"The grading template (Download Format) isn't in this assignment's folder, so students who didn't submit can't be listed."
 },
 ja: {
   "btn.help":"? ヘルプ", "btn.close":"閉じる", "btn.cancel":"キャンセル", "btn.save":"保存",
@@ -462,14 +473,14 @@ ja: {
   "home.browserWarn":"このブラウザではフォルダを扱えません。Google Chrome または Microsoft Edge で開いてください。",
   "home.folder":"フォルダ：{name}", "home.noFolder":"フォルダ未設定（初回に選択します）",
   "home.welcomeTitle":"ようこそ！", "home.welcomeStart":"まず、採点する授業を登録してください。",
-  "home.welcomeBody":"授業ごとにパソコン上のフォルダ（例：その授業のフォルダ）を選ぶと、その中に <b>LUNA Assignments</b> フォルダが自動で作成されます。課題ごとに、LUNA から次の2つをそのフォルダに入れてください：学生の提出物（<b>Batch Download</b>。zip ファイルなので先に解凍してください）と、採点用テンプレート（<b>Comment and Grade → Download Format</b>）。",
+  "home.welcomeBody":"授業ごとにパソコン上のフォルダ（例：その授業のフォルダ）を選ぶと、その中に <b>LUNA Assignments</b> フォルダが自動で作成されます。課題ごとに、LUNA から次の2つをそのフォルダに入れてください：学生の提出物（<b>Batch Download</b>。zip ファイルのままで構いません。自動で解凍されます）と、採点用テンプレート（<b>Comment and Grade → Download Format</b>）。",
   "home.shotCaption":"LUNA の課題ページで、<b>Download</b>（Batch Download 欄。「Download all submissions」を押すと表示されます）と <b>Download Format</b>（Comment and Grade 欄）をクリックします。",
   "home.stepGuide":"手順を詳しく見る", "home.addClasses":"授業を登録する",
   "privacy.short":"<b>🔒 すべてこのパソコンの中で処理されます。</b>学生のファイルや採点結果がどこかに送信されることはありません。このページはブラウザによってインターネットへの接続が一切できないよう制限されており、Wi-Fi をオフにしても使えます。",
   "privacy.more":"プライバシーについて詳しく",
   "as.back":"← 授業一覧", "as.refresh":"再読み込み (R)", "as.repick":"この授業のフォルダを変更",
   "as.looking":"「{name}」を確認しています…", "as.choose":"課題を選んでください（番号キーでも選べます）。",
-  "as.empty":"まだ課題がありません。LUNA からダウンロードしたもの（解凍した Batch Download と、採点用テンプレート〈Download Format〉）を、{inside}<b>{luna}</b> フォルダに入れてから「再読み込み」を押してください。",
+  "as.empty":"まだ課題がありません。LUNA からダウンロードしたもの（Batch Download の zip〈解凍不要〉と、採点用テンプレート〈Download Format〉）を、{inside}<b>{luna}</b> フォルダに入れてから「再読み込み」を押してください。",
   "as.inside":"<b>{root}</b> の中の ",
   "as.zipped":"「{name}」はまだ zip のままです。解凍してから（Mac：ダブルクリック／Windows：右クリック →「すべて展開」）、「再読み込み」を押してください。",
   "as.downloading":"ダウンロードがまだ完了していません（{name}）。完了したら「再読み込み」を押してください。",
@@ -533,7 +544,7 @@ ja: {
   "help.title":"ヘルプ",
   "keys.title":"キーボードショートカット",
   "keys.pdfNote":"PDF の中をクリックすると、キー操作が PDF ビューアに移ります。<kbd>Esc</kbd> を押すか、右側のパネルをクリックすると元に戻ります。",
-  "keys.rows":[["<kbd>1</kbd> … <kbd>9</kbd>（最初の画面）","授業・課題を選ぶ"],["<kbd>J</kbd> または <kbd>↓</kbd>","次の学生"],["<kbd>K</kbd> または <kbd>↑</kbd>","前の学生"],["<kbd>N</kbd>","次の<b>未採点</b>の学生"],["<kbd>→</kbd> / <kbd>←</kbd>","同じ学生の次 / 前のファイル"],["<kbd>1</kbd> … <kbd>9</kbd>","クイック採点"],["<kbd>S</kbd>","点数を入力"],["<kbd>C</kbd>","コメントを入力"],["<kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>9</kbd>","コメントバンクから挿入（入力中も可）"],["<kbd>Enter</kbd>（点数欄で）","コメント欄へ移動"],["<kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>Enter</kbd>","保存して次の学生へ（入力中も可）"],["<kbd>Esc</kbd>","入力欄から抜けてショートカットを使えるようにする（2回で課題一覧へ）"],["<kbd>F</kbd>","フラグを付ける / 外す"],["<kbd>Z</kbd>","画像・Word のページ：画面に合わせる / 実寸"],["<kbd>I</kbd>","Word：書式の詳細を表示 / 非表示"],["<kbd>W</kbd>","Word：学生のファイルを Word で開く"],["<kbd>R</kbd>","画像：90° 回転"],["<kbd>Space</kbd>","音声・動画：再生 / 一時停止"],["<kbd>O</kbd>","ファイルを新しいタブで開く"],["<kbd>D</kbd>","ファイルをダウンロード"],["<kbd>/</kbd>","学生を検索"],["<kbd>?</kbd>","この一覧"]],
+  "keys.rows":[["<kbd>1</kbd> … <kbd>9</kbd>（最初の画面）","授業・課題を選ぶ"],["<kbd>J</kbd> または <kbd>↓</kbd>","次の学生"],["<kbd>K</kbd> または <kbd>↑</kbd>","前の学生"],["<kbd>N</kbd>","次の<b>未採点</b>の学生"],["<kbd>→</kbd> / <kbd>←</kbd>","同じ学生の次 / 前のファイル"],["<kbd>1</kbd> … <kbd>9</kbd>","クイック採点"],["<kbd>S</kbd>","点数を入力"],["<kbd>C</kbd>","コメントを入力"],["<kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>9</kbd>","コメントバンクから挿入（入力中も可）"],["<kbd>Enter</kbd>（点数欄で）","コメント欄へ移動"],["<kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>Enter</kbd>","保存して次の学生へ（入力中も可）"],["<kbd>Esc</kbd>","入力欄から抜けてショートカットを使えるようにする（2回で課題一覧へ）"],["<kbd>F</kbd>","フラグを付ける / 外す"],["<kbd>P</kbd>","紙での提出として記録 / 取り消し（コメントに「Paper submission」を追加）"],["<kbd>Z</kbd>","画像・Word のページ：画面に合わせる / 実寸"],["<kbd>I</kbd>","Word：書式の詳細を表示 / 非表示"],["<kbd>W</kbd>","Word：学生のファイルを Word で開く"],["<kbd>R</kbd>","画像：90° 回転"],["<kbd>Space</kbd>","音声・動画：再生 / 一時停止"],["<kbd>O</kbd>","ファイルを新しいタブで開く"],["<kbd>D</kbd>","ファイルをダウンロード"],["<kbd>/</kbd>","学生を検索"],["<kbd>?</kbd>","この一覧"]],
   "help.body":`
 <div class="toc"><a href="#h-privacy">プライバシー</a><a href="#h-setup">最初の準備</a><a href="#h-download">LUNA からのダウンロード</a><a href="#h-grading">採点</a><a href="#h-saving">LUNA への登録</a><a href="#h-trouble">困ったとき</a></div>
 
@@ -560,9 +571,9 @@ ja: {
 __SHOT__
 <ol>
 <li><b>学生の提出物：</b>「Batch Download」の <b>Download all submissions</b> を押し、表示される <b>Download（日時）</b> のリンクをクリックします。<b>zip</b> ファイルがダウンロードされます。</li>
-<li><b>zip を解凍</b>して、授業の <b>LUNA Assignments</b> フォルダに入れます（Mac：ダブルクリック／Windows：右クリック →「すべて展開」）。zip のままでは読み込めません。</li>
+<li><b>zip を授業の <b>LUNA Assignments</b> フォルダに保存</b>します。解凍は不要です。次にその授業を開いたときに自動で解凍され、zip は削除されます。</li>
 <li><b>採点用テンプレート：</b>「Comment and Grade」の <b>Download Format</b> をクリックします（<code>…assignment_comment_format_250565.xlsx</code> のようなファイル）。</li>
-<li><b>テンプレートを、手順2で解凍したフォルダの中に移動</b>します。これで課題に必要なものが1か所にまとまります。</li>
+<li><b>テンプレートも同じ LUNA Assignments フォルダ</b>（または課題のフォルダの中）に保存します。未提出の学生もこのテンプレートから表示されるので、紙で提出された課題も採点できます。</li>
 </ol>
 
 <h3 id="h-grading">採点する</h3>
@@ -585,12 +596,19 @@ __SHOT__
 <h3 id="h-trouble">困ったとき</h3>
 <ul>
 <li><b>「採点用テンプレートがまだありません」</b>：上の手順3の <b>Download Format</b> でダウンロードし、課題のフォルダに入れてください。採点内容はそのまま保存されています。</li>
-<li><b>「zip のままです」</b>：ファイルを解凍してから <b>再読み込み</b> を押してください。</li>
+<li><b>zip を解凍できなかった</b>：zip はそのまま残ります。LUNA からもう一度ダウンロードし、<b>再読み込み</b> を押してください。</li>
+<li><b>紙で提出された</b>：一覧のメニューで <b>未提出</b> を選び、その学生を選んで <kbd>P</kbd>（紙で提出）を押し、いつも通り採点します。</li>
 <li><b>ブラウザに再び許可を求められる</b>：正常な動作です。<b>許可</b> を押してください。</li>
 <li><b>LUNA でエラーになる</b>：<code>…comment_format_…_GRADED.xlsx</code> をアップロードしているか確認してください（zip に入っていたスプレッドシートではありません）。</li>
 <li><b>表示が古いままのとき</b>：ページを再読み込みしてください（Mac：<kbd>⌘</kbd><kbd>Shift</kbd><kbd>R</kbd>、Windows：<kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>R</kbd>）。</li>
 </ul>`,
-  "help.saveCopy":"このページをパソコンに保存する"
+  "help.saveCopy":"このページをパソコンに保存する",
+  "unzip.working":"「{name}」を解凍しています…", "unzip.progress":"「{name}」を解凍しています：{i} / {total} ファイル（{pct}%）…",
+  "unzip.done":"「{name}」を解凍し（{n} ファイル）、zip を削除しました。", "unzip.failed":"{name} を解凍できませんでした。zip はそのまま残しています。もう一度ダウンロードしてください。",
+  "panel.paper":"紙で提出", "badge.paper":"紙", "meta.paper":"紙で提出", "filter.paper":"紙で提出",
+  "flash.paperOn":"紙での提出として記録しました", "flash.paperOff":"紙での提出の記録を取り消しました",
+  "stage.paperMark":"紙での提出として記録 (P)", "stage.paperYes":"紙で提出", "stage.paperYesHint":"右側で、いつも通り点数とコメントを入力してください。コメントに「Paper submission」を追加しました。", "stage.paperUndo":"紙での提出を取り消す (P)",
+  "side.noRoster":"この課題のフォルダに採点用テンプレート（Download Format）がないため、未提出の学生を表示できません。"
 }};
 let lang = (() => { try{ return localStorage.getItem("lunaGrader.lang") || "ja" }catch(e){ return "ja" } })();
 function t(key, vars){
@@ -644,7 +662,7 @@ function setLang(l){
   if ($("settingsModal").classList.contains("open")){ keepScopeFields(); renderScope(scope); renderClassEdit(); }
 }
 
-const VERSION = "0.7";
+const VERSION = "0.8";
 const LS_SETTINGS = "lunaGrader.settings.v2";
 const DEFAULTS = {
   max: "10", quick: "10, 9, 8, 7, 6, 5, 0",
@@ -799,6 +817,95 @@ async function readSheet(fileHandle){
   }
   return {cols, rows, title: (rows.find(r => r.assign) || {}).assign || ""};
 }
+/* ================= Unzipping LUNA downloads (in place, then the .zip is deleted) =================
+   Reads the zip piece by piece with the browser's own decompressor, so very large downloads
+   don't need to fit in memory. Every file is checked (size + CRC-32) before the zip is removed. */
+const CRC_TABLE = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++){ let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0 } return t })();
+function crcUpdate(crc, bytes){ crc = ~crc >>> 0; for (let i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8); return ~crc >>> 0 }
+async function readBytes(file, start, len){ return new Uint8Array(await file.slice(start, start + len).arrayBuffer()) }
+function zipName(bytes, utf8Flag, extra){
+  // Info-ZIP Unicode Path extra field (0x7075) wins if present
+  for (let p = 0; p + 4 <= extra.length;){
+    const id = extra[p] | extra[p+1] << 8, sz = extra[p+2] | extra[p+3] << 8;
+    if (id === 0x7075 && sz > 5) return new TextDecoder("utf-8").decode(extra.subarray(p + 9, p + 4 + sz));
+    p += 4 + sz;
+  }
+  if (utf8Flag) return new TextDecoder("utf-8").decode(bytes);
+  try{ return new TextDecoder("utf-8", {fatal:true}).decode(bytes) }catch(e){}
+  try{ return new TextDecoder("shift_jis").decode(bytes) }catch(e){}   // Japanese Windows zips
+  return new TextDecoder("latin1").decode(bytes);
+}
+async function zipEntries(file){
+  const tailLen = Math.min(file.size, 65557);
+  const tail = await readBytes(file, file.size - tailLen, tailLen);
+  const dv = new DataView(tail.buffer);
+  let eocd = -1;
+  for (let i = tail.length - 22; i >= 0; i--) if (dv.getUint32(i, true) === 0x06054b50){ eocd = i; break; }
+  if (eocd < 0) throw new Error("not a zip file");
+  let count = dv.getUint16(eocd + 10, true), cdSize = dv.getUint32(eocd + 12, true), cdOff = dv.getUint32(eocd + 16, true);
+  if (count === 0xFFFF || cdSize === 0xFFFFFFFF || cdOff === 0xFFFFFFFF){   // ZIP64
+    const loc = eocd - 20;
+    if (loc < 0 || dv.getUint32(loc, true) !== 0x07064b50) throw new Error("unsupported zip");
+    const z64off = Number(dv.getBigUint64(loc + 8, true));
+    const z = new DataView((await readBytes(file, z64off, 56)).buffer);
+    if (z.getUint32(0, true) !== 0x06064b50) throw new Error("unsupported zip");
+    count = Number(z.getBigUint64(32, true)); cdSize = Number(z.getBigUint64(40, true)); cdOff = Number(z.getBigUint64(48, true));
+  }
+  const cd = await readBytes(file, cdOff, cdSize), c = new DataView(cd.buffer);
+  const out = [];
+  for (let p = 0, n = 0; n < count && p + 46 <= cd.length; n++){
+    if (c.getUint32(p, true) !== 0x02014b50) throw new Error("damaged zip");
+    const flags = c.getUint16(p + 8, true), method = c.getUint16(p + 10, true), crc = c.getUint32(p + 16, true);
+    let comp = c.getUint32(p + 20, true), size = c.getUint32(p + 24, true);
+    const nl = c.getUint16(p + 28, true), el = c.getUint16(p + 30, true), cl = c.getUint16(p + 32, true);
+    let off = c.getUint32(p + 42, true);
+    const nameB = cd.subarray(p + 46, p + 46 + nl), extra = cd.subarray(p + 46 + nl, p + 46 + nl + el);
+    for (let q = 0; q + 4 <= extra.length;){      // ZIP64 sizes/offset
+      const id = extra[q] | extra[q+1] << 8, sz = extra[q+2] | extra[q+3] << 8;
+      if (id === 0x0001){ const e = new DataView(extra.buffer, extra.byteOffset + q + 4, sz); let k = 0;
+        if (size === 0xFFFFFFFF){ size = Number(e.getBigUint64(k, true)); k += 8 }
+        if (comp === 0xFFFFFFFF){ comp = Number(e.getBigUint64(k, true)); k += 8 }
+        if (off === 0xFFFFFFFF){ off = Number(e.getBigUint64(k, true)); k += 8 } }
+      q += 4 + sz;
+    }
+    out.push({name: zipName(nameB, flags & 0x800, extra), method, crc, comp, size, off, encrypted: !!(flags & 1)});
+    p += 46 + nl + el + cl;
+  }
+  return out;
+}
+async function getDirPath(root, parts){ let d = root; for (const p of parts) d = await d.getDirectoryHandle(p, {create:true}); return d }
+const SAFE = s => s.replace(/[\\:*?"<>|]/g, "_").trim();
+async function unzipInto(zipHandle, destRoot, onProgress){
+  const file = await zipHandle.getFile();
+  let entries = (await zipEntries(file)).filter(e => !/(^|\/)(__MACOSX\/|\.DS_Store$)/.test(e.name));
+  if (entries.some(e => e.encrypted)) throw new Error("the zip is password-protected");
+  if (entries.some(e => e.method !== 0 && e.method !== 8)) throw new Error("unsupported compression in the zip");
+  const files = entries.filter(e => !e.name.endsWith("/"));
+  // Layout: if everything sits inside one top folder, keep it; otherwise make a folder named after the zip.
+  const tops = new Set(files.map(e => e.name.includes("/") ? e.name.split("/")[0] : ""));
+  const wrapped = tops.size === 1 && !tops.has("");
+  const base = wrapped ? destRoot : await destRoot.getDirectoryHandle(SAFE(zipHandle.name.replace(/\.zip$/i, "")), {create:true});
+  const total = files.reduce((n, e) => n + e.size, 0) || 1;
+  let done = 0, i = 0;
+  for (const e of files){
+    const parts = e.name.split("/").filter(p => p && p !== "." && p !== "..").map(SAFE);
+    const fname = parts.pop(); if (!fname) continue;
+    const dir = await getDirPath(base, parts);
+    const lh = new DataView((await readBytes(file, e.off, 30)).buffer);
+    if (lh.getUint32(0, true) !== 0x04034b50) throw new Error("damaged zip (" + e.name + ")");
+    const start = e.off + 30 + lh.getUint16(26, true) + lh.getUint16(28, true);
+    let stream = file.slice(start, start + e.comp).stream();
+    if (e.method === 8) stream = stream.pipeThrough(new DecompressionStream("deflate-raw"));
+    let crc = 0, size = 0;
+    const check = new TransformStream({transform(chunk, ctl){ crc = crcUpdate(crc, chunk); size += chunk.length; done += chunk.length; ctl.enqueue(chunk) }});
+    const fh = await dir.getFileHandle(fname, {create:true});
+    await stream.pipeThrough(check).pipeTo(await fh.createWritable());
+    if (size !== e.size || crc !== e.crc) throw new Error("a file did not unpack correctly (" + e.name + ")");
+    i++; if (onProgress) onProgress(i, files.length, done / total);
+  }
+  return files.length;
+}
+
 async function scanLuna(){
   const formats = [], batches = [], notes = [];
   for await (const [name, h] of lunaDir.entries()){
@@ -806,7 +913,6 @@ async function scanLuna(){
     if (h.kind === "file"){
       let m;
       if ((m = /assignment_comment_format_(\d+)\.xlsx$/i.exec(name))) formats.push({cid:m[1], handle:h, name});
-      else if (/\.zip$/i.test(name)) notes.push(["as.zipped", name]);
       else if (/\.(crdownload|download|part)$/i.test(name)) notes.push(["as.downloading", name]);
     } else if (/assignment_status_/i.test(name)){
       const m = /assignment_status_(.+?)_(\d+)_(\d{12})$/i.exec(name);
@@ -842,12 +948,40 @@ async function scanLuna(){
   return {list, notes};
 }
 let asState = {list:[], notes:[], progress:[]};
+let unzipping = false;
+async function unzipPending(){
+  if (unzipping) return [];
+  const zips = [];
+  for await (const [name, h] of lunaDir.entries()) if (h.kind === "file" && /\.zip$/i.test(name) && !name.startsWith(".")) zips.push(h);
+  if (!zips.length) return [];
+  unzipping = true;
+  const notes = [];
+  try{
+    for (const [k, z] of zips.entries()){
+      const label = zips.length > 1 ? ` (${k+1}/${zips.length})` : "";
+      $("asSub").textContent = t("unzip.working", {name: z.name}) + label;
+      try{
+        const n = await unzipInto(z, lunaDir, (i, total, frac) => {
+          $("asSub").textContent = t("unzip.progress", {name: z.name, i, total, pct: Math.round(frac * 100)}) + label;
+        });
+        await lunaDir.removeEntry(z.name);
+        flash(t("unzip.done", {name: z.name, n}), 4000);
+      }catch(err){
+        console.error(err);
+        notes.push(["unzip.failed", z.name + " — " + (err && err.message || err)]);
+      }
+    }
+  } finally { unzipping = false; }
+  return notes;
+}
 async function showAssignments(){
   show("assignScreen");
   $("asTitle").textContent = curClass.name;
   $("asSub").textContent = t("as.looking", {name: lunaDir.name});
   $("assignList").innerHTML = "";
+  const unzipNotes = await unzipPending();
   const {list, notes} = await scanLuna();
+  notes.unshift(...unzipNotes);
   assignments = list;
   const progress = await Promise.all(list.map(a => loadGradeFile(a).then(g => g ? Object.values(g.grades||{}).filter(x => x.score !== "" && x.score != null).length : 0).catch(() => 0)));
   asState = {list, notes, progress};
@@ -938,6 +1072,12 @@ async function openAssignment(a){
     if (!id){ unmatched.push(f); continue; }
     const s = addStu(id, ""); f.ext = extOf(f.name); f.short = f.name.replace(/^\d+[_\s-]+/, ""); s.files.push(f);
   }
+  // Everyone enrolled is in the grading template, so students who didn't submit can still be graded (e.g. paper submissions).
+  if (a.format && a.format.sheet) for (const r of a.format.sheet.rows){
+    const known = map.has(r.id); const s = addStu(r.id, r.name);
+    if (!s.name && r.name) s.name = r.name;
+    if (!known && ((r.score !== "" && r.score != null) || r.comment)) s.pre = {score:r.score, comment:r.comment};
+  }
   if (unmatched.length){ const s = addStu("(unmatched)", t("stu.unmatched")); unmatched.forEach(f => { f.ext = extOf(f.name); f.short = f.name; s.files.push(f) }); }
   for (const s of map.values()){ s.late = s.status === "2" || /late|遅/i.test(s.status); s.files.sort((x,y) => x.name.localeCompare(y.name, undefined, {numeric:true})) }
   students = [...map.values()].sort((x,y) => x.id.localeCompare(y.id, undefined, {numeric:true}));
@@ -1019,13 +1159,14 @@ function buildView(){
   students.forEach((s,i) => {
     const g = grades[s.key] || {};
     if (q && !(s.id + " " + s.name + " " + s.files.map(f=>f.name).join(" ")).toLowerCase().includes(q)) return;
-    const has = s.files.length > 0;
+    const has = s.files.length > 0 || !!g.paper;
     if (fl === "sub" && !has) return;
     if (fl === "todo" && (!has || isGraded(s))) return;
     if (fl === "done" && !isGraded(s)) return;
     if (fl === "flag" && !g.flag) return;
     if (fl === "late" && !s.late) return;
     if (fl === "none" && has) return;
+    if (fl === "paper" && !g.paper) return;
     view.push(i);
   });
   renderList();
@@ -1034,10 +1175,11 @@ function renderList(){
   $("list").innerHTML = view.map(i => {
     const s = students[i], g = grades[s.key] || {};
     const cls = ["stu", i===cur?"active":"", isGraded(s)?"graded":"", g.flag?"flagged":"", s.files.length?"":"none", s.late?"isLate":""].join(" ");
-    const sub = (s.name ? s.name + " · " : "") + (s.files.length ? nFiles(s.files.length) : t("stu.noSub"));
-    return `<div class="${cls}" data-i="${i}"><span class="dot"></span><div class="who"><div class="id">${esc(s.id)}${s.late?`<span class="badge late">${esc(t("badge.late"))}</span>`:""}</div><div class="sub">${esc(sub)}</div></div><span class="sc">${isGraded(s)?esc(g.score):""}</span></div>`;
+    const sub = (s.name ? s.name + " · " : "") + (s.files.length ? nFiles(s.files.length) : g.paper ? t("meta.paper") : t("stu.noSub"));
+    return `<div class="${cls}" data-i="${i}"><span class="dot"></span><div class="who"><div class="id">${esc(s.id)}${s.late?`<span class="badge late">${esc(t("badge.late"))}</span>`:""}${g.paper?`<span class="badge paper">${esc(t("badge.paper"))}</span>`:""}</div><div class="sub">${esc(sub)}</div></div><span class="sc">${isGraded(s)?esc(g.score):""}</span></div>`;
   }).join("") || `<div class="stu"><div class="sub">${esc(t("side.noMatch"))}</div></div>`;
-  const pool = mode === "class" ? students.filter(s => s.files.length) : students;
+  const pool = mode === "class" ? students.filter(s => s.files.length || (grades[s.key] || {}).paper) : students;
+  if (!view.length && $("filter").value === "none" && mode === "class" && A && !A.format) $("list").innerHTML = `<div class="stu"><div class="sub" style="white-space:normal">${esc(t("side.noRoster"))}</div></div>`;
   $("progress").textContent = t("progress", {n: pool.filter(isGraded).length, m: pool.length});
   const a = $("list").querySelector(".stu.active"); if (a) a.scrollIntoView({block:"nearest"});
 }
@@ -1053,7 +1195,7 @@ function select(i, fileIdx=0){
   $("stuName").textContent = s.name || s.id;
   const meta = [];
   if (s.name) meta.push(esc(s.id));
-  meta.push(s.files.length ? esc(nFiles(s.files.length)) : esc(t("meta.noSub")));
+  meta.push(s.files.length ? esc(nFiles(s.files.length)) : g.paper ? esc(t("meta.paper")) : esc(t("meta.noSub")));
   if (s.time) meta.push(esc(t("meta.submitted", {time: s.time})));
   if (g.fromLuna) meta.push(`<span class="badge warn">${esc(t("meta.inLuna"))}</span>`);
   $("stuMeta").innerHTML = meta.join(" · ");
@@ -1063,6 +1205,7 @@ function select(i, fileIdx=0){
   $("score").value = g.score ?? "";
   $("comment").value = g.comment ?? "";
   $("flagBtn").classList.toggle("on", !!g.flag);
+  $("paperBtn").classList.toggle("on", !!g.paper);
   $("saved").textContent = "";
   updateCount();
   showFile(fileIdx);
@@ -1076,7 +1219,7 @@ function step(d){
   else if (np >= view.length) flash(t("flash.last"));
 }
 function nextUngraded(){
-  const pool = students.map((s,i) => i).filter(i => (mode !== "class" || students[i].files.length) && !isGraded(students[i]));
+  const pool = students.map((s,i) => i).filter(i => (mode !== "class" || students[i].files.length || (grades[students[i].key] || {}).paper) && !isGraded(students[i]));
   if (!pool.length) return flash(t("flash.allGraded"));
   const after = pool.find(i => i > cur);
   const target = after != null ? after : pool[0];
@@ -1090,8 +1233,9 @@ function save(){
   g.score = $("score").value.trim();
   g.comment = $("comment").value;
   g.flag = $("flagBtn").classList.contains("on");
+  g.paper = $("paperBtn").classList.contains("on");
   g.t = Date.now(); delete g.fromLuna;
-  if (!g.score && !g.comment && !g.flag) delete grades[s.key]; else grades[s.key] = g;
+  if (!g.score && !g.comment && !g.flag && !g.paper) delete grades[s.key]; else grades[s.key] = g;
   persist();
   $("saved").textContent = t("panel.saved");
   clearTimeout(savedTimer); savedTimer = setTimeout(() => $("saved").textContent = "", 1200);
@@ -1112,6 +1256,20 @@ $("score").addEventListener("input", save);
 $("comment").addEventListener("input", save);
 $("score").addEventListener("keydown", e => { if (e.key === "Enter" && !e.metaKey && !e.ctrlKey){ e.preventDefault(); $("comment").focus() } });
 $("flagBtn").addEventListener("click", () => { $("flagBtn").classList.toggle("on"); save() });
+$("paperBtn").addEventListener("click", togglePaper);
+// Paper submission: marks the student and keeps a "Paper submission" line in the comment (so it's in LUNA too)
+const PAPER_LINE = "Paper submission";
+function togglePaper(){
+  const btn = $("paperBtn"), on = !btn.classList.contains("on");
+  btn.classList.toggle("on", on);
+  const c = $("comment"), lines = c.value.split("\n");
+  const has = lines.some(l => l.trim() === PAPER_LINE);
+  if (on && !has) c.value = PAPER_LINE + "\n" + c.value.replace(/^\s+/, "");
+  if (!on && has) c.value = lines.filter(l => l.trim() !== PAPER_LINE).join("\n").replace(/^\n+/, "");
+  save();
+  select(cur, curFile);
+  flash(on ? t("flash.paperOn") : t("flash.paperOff"));
+}
 $("prevBtn").addEventListener("click", () => step(-1));
 $("nextBtn").addEventListener("click", () => step(1));
 function cfg(classId){
@@ -1288,7 +1446,10 @@ function showFile(idx){
   const s = students[cur];
   if (!s.files.length){
     $("filebar").innerHTML = "";
-    $("stage").innerHTML = `<div class="msg">${esc(t("stage.noFile"))}<br><span class="hint">${esc(t("stage.noFileHint"))}</span></div>`;
+    const gp = grades[s.key] || {};
+    $("stage").innerHTML = gp.paper
+      ? `<div class="msg">📄 <b>${esc(t("stage.paperYes"))}</b><br><span class="hint">${esc(t("stage.paperYesHint"))}</span><br><button onclick="togglePaper()">${esc(t("stage.paperUndo"))}</button></div>`
+      : `<div class="msg">${esc(t("stage.noFile"))}<br><span class="hint">${esc(t("stage.noFileHint"))}</span><br><button class="primary" onclick="togglePaper()">📄 ${esc(t("stage.paperMark"))}</button></div>`;
     return;
   }
   curFile = Math.max(0, Math.min(s.files.length-1, idx));
@@ -1501,7 +1662,7 @@ async function buildUpload(){
     const sc = String(g.score ?? "").trim();
     let num = sc === "" ? "" : Number(sc);
     if (sc !== "" && (isNaN(num) || num < 0)){ problems.push(t("up.badScore", {id: r.id, sc})); num = ""; }
-    let cm = g.comment || "";
+    let cm = (g.comment || "").replace(/\s+$/, "");
     if (cm.length > 1300){ problems.push(t("up.longComment", {id: r.id})); cm = cm.slice(0,1300); }
     if (num !== "") setCell(doc, NS, r.rowNum, S, num, "n");   // empty values: leave LUNA's cell exactly as it was
     if (cm && ssDoc) setCell(doc, NS, r.rowNum, C, sharedIdx(cm), "ss");
@@ -1523,7 +1684,7 @@ async function buildUpload(){
 }
 $("saveUpload").addEventListener("click", async () => {
   if (mode !== "class" || !A) return;
-  const left = students.filter(s => s.files.length && !isGraded(s)).length;
+  const left = students.filter(s => (s.files.length || (grades[s.key] || {}).paper) && !isGraded(s)).length;
   if (left && !confirm(t("up.left", {n: left}))) return;
   if (!A.format){
     outer: for (const dir of [workDir(A), lunaDir]){
@@ -1678,6 +1839,7 @@ document.addEventListener("keydown", e => {
   else if (/^[1-9]$/.test(k)){ const q = quickItems()[+k-1]; if (q !== undefined) setScore(q) }
   else if (k === "s"){ e.preventDefault(); $("score").focus(); $("score").select() }
   else if (k === "c"){ e.preventDefault(); const c = $("comment"); c.focus(); c.setSelectionRange(c.value.length, c.value.length) }
+  else if (k === "p"){ togglePaper() }
   else if (k === "f"){ $("flagBtn").classList.toggle("on"); save() }
   else if (k === "z"){ if ($("docxHost")){ docxFit = !docxFit; fitDocx() } else { imgState.actual = !imgState.actual; applyImg() } }
   else if (k === "i"){ if ($("fmtDetail")) toggleFmtDetail() }

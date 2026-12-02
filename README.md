@@ -68,15 +68,15 @@ On the assignment's page in LUNA you need two downloads, shown circled below:
 ![LUNA's assignment page: the Download link under Batch Download, and Download Format under Comment and Grade](download_buttons.png)
 
 1. **The students' work.** Under **Batch Download**, click **Download all submissions**. When the **Download (date and time)** link appears below it, click that link. You get a **.zip** file.
-2. **Unzip it into the class's `LUNA Assignments` folder** (Mac: double-click the .zip; Windows: right-click → *Extract All*). This makes a folder named like `2026_32017003_assignment_status_Week_1_Homework_…`, containing files such as `32026337_essay.docx`; each file name starts with the student's ID. **The grader can't read the .zip itself, so this step is needed.**
+2. **Save the .zip in the class's `LUNA Assignments` folder.** There's no need to unzip it: the next time you open the class, the grader unzips it into a folder named like `2026_32017003_assignment_status_Week_1_Homework_…`, checks that every file came out intact, and then deletes the .zip. (Tip: set Chrome to *Ask where to save each file* so you can save straight into the right folder.) Each student's file name starts with their ID, e.g. `32026337_essay.docx`.
 3. **The grading template.** Under **Comment and Grade**, click **Download Format**. You get a file named like `2026_32017003_assignment_comment_format_250565.xlsx`: LUNA's upload template, with one row per student. The grader fills in the scores and comments.
-4. **Move the grading template into the unzipped folder from step 2**, so everything for one assignment is together. Leaving it directly in `LUNA Assignments` also works.
+4. **Save the grading template in the same `LUNA Assignments` folder** (or inside the assignment's folder). Besides receiving your grades, it lists every enrolled student, so students who didn't submit online still appear and can be graded.
 
 The grader has the same instructions with this picture: click **How to download from LUNA** on its start screen.
 
 ```
 LUNA Assignments/
-└── 2026_32017003_assignment_status_Week_1_Homework_…/       ← unzipped Batch Download
+└── 2026_32017003_assignment_status_Week_1_Homework_…/       ← unzipped automatically from the Batch Download
     ├── 32026337_essay.docx                                    ← students' work
     ├── 32026355_IMG_0655.HEIC
     ├── …
@@ -98,7 +98,9 @@ Open the grader, press the class's number (or click it), then press the assignme
 
 A typical rhythm: look at the work → press **1–9** for a quick score (or **S** to type one) → **C** to write a comment, or **Alt+1–9** to add one from your comment bank → **⌘/Ctrl+Enter** to save and move to the next student.
 
-Use the list's drop-down to show **Ungraded**, **Flagged**, **Late** or **No submission** students. **N** jumps to the next ungraded student.
+Use the list's drop-down to show **Ungraded**, **Flagged**, **Late**, **No submission** or **Paper submission** students. **N** jumps to the next ungraded student.
+
+**Paper (or other offline) submissions:** choose **No submission** in the drop-down, select the student, and press **P**. The student is marked as a paper submission, “Paper submission” is added as the first line of their comment (so it's recorded in LUNA too), and you grade them as usual. Press **P** again to undo.
 
 ### 4. Save the upload file
 
@@ -131,6 +133,7 @@ Press **?** in the grader to see these at any time.
 | **⌘/Ctrl+Enter** | Save and go to the next student (works while typing) |
 | **Esc** | Leave the text box so shortcuts work again (press twice to go back to the assignment list) |
 | **F** | Flag / unflag the student for later |
+| **P** | Mark / unmark a paper submission (adds “Paper submission” to the comment) |
 | **Z** | Images and Word pages: fit to window / actual size |
 | **R** | Images: rotate 90° |
 | **I** | Word: show / hide full formatting details |
@@ -209,7 +212,9 @@ Because grades are saved in the assignment folder, you can close the browser at 
 |---|---|
 | An assignment says **"grading template not downloaded yet"** | In LUNA, under **Comment and Grade**, click **Download Format**, and move the file into that assignment's folder. Your grades are safe meanwhile. |
 | An assignment says **"students' files not downloaded yet"** | Under **Batch Download**, download and unzip the students' submissions into `LUNA Assignments`. |
-| A **"still zipped"** or **"download in progress"** message | Wait for the download to finish, unzip it, then press **R** (Refresh). The grader can only read unzipped folders. |
+| **"Could not unzip …"** | The zip was kept. It's probably incomplete or damaged: download it again from LUNA and press **R** (Refresh). |
+| **"Download in progress"** | Wait for the download to finish, then press **R** (Refresh). |
+| **No students under "No submission"** | The grading template (Download Format) isn't in the folder yet; it's what lists the students who didn't submit. |
 | Chrome asks for permission every time | This is normal Chrome behaviour for folders; click **Allow**. |
 | "The folder can't be found any more" | The class folder was moved or renamed. Choose it again when asked. |
 | **LUNA rejects the upload file** ("failed to import XLSX … 0 target") | Make sure you're uploading the **`…comment_format_…_GRADED.xlsx`** file, not the spreadsheet that came inside the zip (`assignment_comment_<number>.xlsx`, which LUNA doesn't accept back). |
@@ -300,9 +305,9 @@ Bundled libraries and their licences are listed in [THIRD_PARTY_NOTICES.md](THIR
 LUNA の課題ページから、次の2つをダウンロードします（上の画像の赤丸の部分です）。
 
 1. **提出物**：「Batch Download」の **Download all submissions** を押し、表示された **Download（日時）** のリンクをクリックします。zip ファイルがダウンロードされます。
-2. **zip を解凍**して、授業の `LUNA Assignments` フォルダに入れます（Mac はダブルクリック、Windows は右クリック →「すべて展開」）。**grader は zip のままでは読み込めません。**
+2. **zip を授業の `LUNA Assignments` フォルダに保存**します。解凍は不要です。次にその授業を開くと自動で解凍され、すべてのファイルを確認したうえで zip は削除されます。
 3. **採点用テンプレート**：「Comment and Grade」の **Download Format** をクリックします（`…assignment_comment_format_番号.xlsx`）。
-4. テンプレートを、手順2で解凍したフォルダの中に移動します。
+4. テンプレートも同じ `LUNA Assignments` フォルダ（または課題のフォルダの中）に保存します。未提出の学生もこのテンプレートから表示されます。
 5. grader で授業と課題を番号キーで選び、採点します。入力内容は自動で保存されます。
 6. 採点が終わったら **Save LUNA upload file** を押します。課題フォルダに `…_GRADED.xlsx` が作成されます。
 7. LUNA の課題ページの「Comment and Grade」で **Reference**（参照）からその `_GRADED.xlsx` を選び、**Upload** を押します。
@@ -319,12 +324,14 @@ LUNA の課題ページから、次の2つをダウンロードします（上�
 | **Alt（⌥）+1〜9** | コメントバンクから挿入 |
 | **⌘/Ctrl+Enter** | 保存して次の学生へ |
 | **F** | 後で確認するためにフラグを付ける |
+| **P** | 紙での提出として記録 / 取り消し |
 | **I / W** | Word：書式の詳細を表示 / Word で開く |
 | **?** | ショートカット一覧 |
 
 ### 補足
 
-- 提出遅れの学生は赤い「LATE」表示とバナーで示されます。
+- 提出遅れの学生は赤い「遅延」表示とバナーで示されます。
+- **紙で提出された場合**：一覧のメニューで「未提出」を選び、その学生を選んで **P** を押すと「紙で提出」として記録され、コメントの1行目に「Paper submission」が追加されます。あとはいつも通り採点します。
 - Word ファイルはページ表示され、上部に書式（用紙サイズ・余白・フォント・文字サイズ・行間・語数など）がファイルから正確に読み取って表示されます。設定で授業ごとの書式要件を入力すると、合否が ✓ / ✗ で表示されます。
 - iPhone の HEIC 写真もそのまま表示できます（初回は数秒かかることがあります）。
 - 授業ごとに、最大点・クイック採点の点数・コメントバンクを設定できます（Settings → Settings for）。
