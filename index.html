@@ -730,7 +730,7 @@ ja: {
   "up.downloaded":"フォルダに書き込めなかったため、「{file}」をダウンロードしました。",
   "up.done":"{where}\n\n➜ このファイルを LUNA にアップロードしてください（Comment and Grade → Reference → Upload）：\n   {file}\n\n点数またはコメントが入っている学生：{n} 人。LUNA の元のファイルは変更していません。",
   "up.check":"\n\n確認してください：\n• ", "up.badScore":"{id}：点数「{sc}」は 0 以上の数値ではないため空欄にしました", "up.longComment":"{id}：コメントが 1300 字を超えたため切り詰めました",
-  "up.fail":"アップロード用ファイルを作成できませんでした：{err}", "up.noCols":"{file} に Score / Feedback Comments の列が見つかりません", "up.noSheet":"このダウンロードには LUNA のスプレッドシートが含まれていません。",
+  "up.fail":"アップロード用ファイルを作成できませんでした：{err}", "up.noCols":"{file} に「得点」/「フィードバックコメント」（Score / Feedback Comments）の列が見つかりません", "up.noSheet":"このダウンロードには LUNA のスプレッドシートが含まれていません。",
   "set.title":"設定", "set.classes":"授業", "set.addClass":"+ 授業を追加",
   "set.classesHint":"授業ごとにフォルダを1つ記憶します（例：その授業のフォルダ）。その中に、LUNA からのダウンロード用の「LUNA Assignments」フォルダが作成されます。",
   "set.scoresBank":"点数とコメントバンク", "set.for":"設定する授業",
@@ -1001,15 +1001,16 @@ async function readSheet(fileHandle){
   const ws = wb.Sheets[wb.SheetNames[0]];
   const range = XLSX.utils.decode_range(ws["!ref"] || "A1");
   const aoa = XLSX.utils.sheet_to_json(ws, {header:1, raw:true, defval:"", blankrows:true});
-  // locate header row: first row containing "Student ID"
-  let h = aoa.findIndex(r => r.some(v => /student id/i.test(String(v))));
+  // locate header row: first row with a cell starting "Student ID" (English LUNA) or 学生番号 (Japanese LUNA)
+  let h = aoa.findIndex(r => r.some(v => /^(\[#\])?\s*(student id|学生番号)/i.test(String(v).trim())));
   if (h < 0) h = 0;
   const head = aoa[h].map(v => String(v).replace(/^\[#\]/,"").trim());
   const col = re => head.findIndex(v => re.test(v));
   const cols = {
-    id: col(/^student id/i), uid: col(/^user id$/i), name: col(/^name$/i),
-    score: col(/^score$/i), grade: col(/^grade$/i), comment: col(/^feedback comments?$/i),
-    file: col(/^file name$/i), assign: col(/^assignment name$/i), time: col(/^submission date/i), status: col(/^submission status$/i)
+    // LUNA writes these headers in English or Japanese, depending on the user's language setting
+    id: col(/^(student id|学生番号)/i), uid: col(/^(user id|ユーザー?ID)$/i), name: col(/^(name|氏名)$/i),
+    score: col(/^(score|得点)$/i), grade: col(/^(grade|レターグレード評価)$/i), comment: col(/^(feedback comments?|フィードバックコメント)$/i),
+    file: col(/^(file name|ファイル名)$/i), assign: col(/^(assignment name|課題名)$/i), time: col(/^(submission date|提出日時)/i), status: col(/^(submission status|提出ステータス)$/i)
   };
   const rows = [];
   for (let i = h+1; i < aoa.length; i++){
