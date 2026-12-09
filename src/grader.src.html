@@ -952,13 +952,23 @@ async function unzipInto(zipHandle, destRoot, onProgress){
   return files.length;
 }
 
+// LUNA's grading template. Downloading it twice gives "… (1).xlsx", "… (2).xlsx"; those copies count as the same template.
+const FMT_RE = /assignment_comment_format_(\d+)(?:\s*\(\d+\))?\.xlsx$/i;
+async function newestPerCid(list){
+  const best = new Map();
+  for (const f of list){
+    try{ f.mod = (await f.handle.getFile()).lastModified }catch(e){ f.mod = 0 }
+    const o = best.get(f.cid); if (!o || f.mod > o.mod) best.set(f.cid, f);
+  }
+  return [...best.values()];
+}
 async function scanLuna(){
   const formats = [], batches = [], notes = [];
   for await (const [name, h] of lunaDir.entries()){
     if (name.startsWith(".")) continue;
     if (h.kind === "file"){
       let m;
-      if ((m = /assignment_comment_format_(\d+)\.xlsx$/i.exec(name))) formats.push({cid:m[1], handle:h, name});
+      if ((m = FMT_RE.exec(name))) formats.push({cid:m[1], handle:h, name});
       else if (/\.(crdownload|download|part)$/i.test(name)) notes.push(["as.downloading", name]);
     } else if (/assignment_status_/i.test(name)){
       const m = /assignment_status_(.+?)_(\d+)_(\d{12})$/i.exec(name);
@@ -966,14 +976,16 @@ async function scanLuna(){
       for await (const [fn, fh] of h.entries()){
         if (fn.startsWith(".")) continue;
         let mm;
-        if (fh.kind === "file" && (mm = /^assignment_comment_(\d+)\.xlsx$/i.exec(fn))){ b.cid = mm[1]; b.inner = fh; }
-        else if (fh.kind === "file" && (mm = /assignment_comment_format_(\d+)\.xlsx$/i.exec(fn))) formats.push({cid:mm[1], handle:fh, name:fn, inBatch:name});
+        if (fh.kind === "file" && (mm = /^assignment_comment_(\d+)(?:\s*\(\d+\))?\.xlsx$/i.exec(fn))){ b.cid = mm[1]; b.inner = fh; }
+        else if (fh.kind === "file" && (mm = FMT_RE.exec(fn))) formats.push({cid:mm[1], handle:fh, name:fn, inBatch:name});
         else if (fh.kind === "file" && !isLunaSystemFile(fn)) b.files.push({handle:fh, name:fn, path:fn});
         else if (fh.kind === "directory"){ for await (const [fn2, fh2] of fh.entries()) if (fh2.kind === "file" && !fn2.startsWith(".") && !isLunaSystemFile(fn2)) b.files.push({handle:fh2, name:fn2, path:fn + "/" + fn2, folder:fn}); }
       }
       batches.push(b);
     }
   }
+  // several copies of the same template: use only the newest one
+  formats.splice(0, formats.length, ...await newestPerCid(formats));
   // read titles of upload files
   for (const f of formats){ try{ f.sheet = await readSheet(f.handle); f.title = f.sheet.title }catch(e){ f.err = e.message; f.title = "" } }
   // pair them
@@ -1060,7 +1072,7 @@ $("asRepick").addEventListener("click", () => openClass(curClass, true));
 
 // LUNA's own spreadsheets (and this app's files) are never student submissions. Other Excel files are kept.
 function isLunaSystemFile(n){
-  return /(^|_)assignment_comment(_format)?_\d+(_GRADED)?\.xlsx$/i.test(n) || /(^|_)assignment_status_.*\.(xlsx|csv)$/i.test(n) || /^luna-grader_.*\.json$/i.test(n) || /^~\$/.test(n);
+  return /(^|_)assignment_comment(_format)?_\d+(\s*\(\d+\))?(_GRADED)?(\s*\(\d+\))?\.xlsx$/i.test(n) || /(^|_)assignment_status_.*\.(xlsx|csv)$/i.test(n) || /^luna-grader_.*\.json$/i.test(n) || /^~\$/.test(n);
 }
 function idFromName(n){ const m = /^(\d{5,12})[_\s-]/.exec(n); return m ? m[1] : null }
 
@@ -2008,11 +2020,15 @@ $("saveUpload").addEventListener("click", async () => {
   const left = students.filter(s => (s.files.length || (grades[s.key] || {}).paper) && !isGraded(s)).length;
   if (left && !confirm(t("up.left", {n: left}))) return;
   if (!A.format){
-    outer: for (const dir of [workDir(A), lunaDir]){
+    for (const dir of [...new Set([workDir(A), lunaDir])]){
+      const found = [];
       for await (const [name, h] of dir.entries()){
-        const m = /assignment_comment_format_(\d+)\.xlsx$/i.exec(name);
-        if (h.kind === "file" && m && (!A.cid || m[1] === A.cid)){ try{ A.format = {cid:m[1], handle:h, name, sheet: await readSheet(h)} }catch(e){} break outer; }
+        const m = FMT_RE.exec(name);
+        if (h.kind === "file" && m && (!A.cid || m[1] === A.cid)) found.push({cid:m[1], handle:h, name});
       }
+      const f = (await newestPerCid(found)).sort((x, y) => y.mod - x.mod)[0];
+      if (f){ try{ f.sheet = await readSheet(f.handle); A.format = f }catch(e){} }
+      if (A.format) break;
     }
   }
   if (!A.format){
@@ -2021,7 +2037,7 @@ $("saveUpload").addEventListener("click", async () => {
   }
   try{
     const {blob, n, problems, useInner, srcName} = await buildUpload();
-    const outName = srcName.replace(/\.xlsx$/i, "") + "_GRADED.xlsx";
+    const outName = srcName.replace(/\s*\(\d+\)(?=\.xlsx$)/i, "").replace(/\.xlsx$/i, "") + "_GRADED.xlsx";
     let where = "";
     try{
       const dir = workDir(A);
