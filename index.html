@@ -1149,16 +1149,21 @@ async function scanLuna(){
   // pair them
   const list = [];
   const used = new Set();
+  // LUNA puts the same assignment number in the students' download and in its grading template, so a template whose
+  // number differs from the download's never belongs to it, even if the titles or week numbers look alike.
+  // (Otherwise one assignment's template saved in the wrong place could be filled with another assignment's grades.)
+  const batchCids = new Set(batches.map(b => b.cid).filter(Boolean));
   for (const b of batches){
-    let f = formats.find(x => x.inBatch === b.name)
+    const fits = x => b.cid ? x.cid === b.cid : !batchCids.has(x.cid);
+    let f = formats.find(x => x.inBatch === b.name && fits(x))
          || formats.find(x => b.cid && x.cid === b.cid && !x.inBatch)
-         || formats.find(x => !used.has(x) && x.title && normTitle(x.title) === normTitle(b.title))
-         || formats.find(x => !used.has(x) && weekNum(x.title) != null && weekNum(x.title) === weekNum(b.title));
+         || formats.find(x => !used.has(x) && fits(x) && x.title && normTitle(x.title) === normTitle(b.title))
+         || formats.find(x => !used.has(x) && fits(x) && weekNum(x.title) != null && weekNum(x.title) === weekNum(b.title));
     if (f) used.add(f);
     const cid = (f && f.cid) || b.cid;
     list.push({key: cid ? "c" + cid : "b" + b.name, cid, title: (f && f.title) || b.title, batch:b, format:f || null});
   }
-  for (const f of formats) if (!used.has(f) && !f.inBatch) list.push({key:"c" + f.cid, cid:f.cid, title: f.title || t("as.uploadFile", {id: f.cid}), batch:null, format:f});
+  for (const f of formats) if (!used.has(f)) list.push({key:"c" + f.cid, cid:f.cid, title: f.title || t("as.uploadFile", {id: f.cid}), batch:null, format:f});
   list.sort((a,b) => (weekNum(a.title) ?? 999) - (weekNum(b.title) ?? 999) || a.title.localeCompare(b.title));
   // dedupe: if the same assignment was downloaded twice, keep the newest batch
   return {list, notes};
