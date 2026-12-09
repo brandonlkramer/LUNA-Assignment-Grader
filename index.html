@@ -100,6 +100,17 @@ header .spacer{flex:1}
 #stage table{border-collapse:collapse;background:#fff}
 #stage td,#stage th{border:1px solid var(--line);padding:3px 6px;font-size:12px}
 #stage video{max-width:100%;max-height:80vh;background:#000}
+#stage .pptxhost{display:flex;flex-direction:column;align-items:center;padding:16px 0 40px}
+.pslidewrap{margin-bottom:20px}
+.pslidenum{font-size:12px;color:var(--muted);margin:0 0 4px 2px}
+.pslide{position:relative;overflow:hidden;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.18);color:#000;font-family:sans-serif}
+.pshape{position:absolute;box-sizing:border-box}
+#stage .pshape img{position:absolute;max-width:none;box-shadow:none;background:transparent}
+.ptext{position:absolute;inset:0;display:flex;flex-direction:column;box-sizing:border-box}
+.ptext p{margin:0;line-height:1.15;overflow-wrap:break-word}
+#stage table.ptbl{width:100%;height:100%;background:transparent}
+#stage table.ptbl td{border:1px solid #999;padding:4px 6px;vertical-align:top;font-size:inherit}
+.pobj{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;border:1px dashed #bbb;color:#888;font-size:14px;background:#fafafa}
 #stage .msg{color:var(--muted);text-align:center;margin-top:12vh;line-height:1.8}
 #panel{border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
 #panel .body{padding:14px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:14px}
@@ -309,6 +320,12 @@ header .spacer{flex:1}
   <table class="keys" id="keysTable"></table>
   <p class="hint" data-i18n-html="keys.pdfNote"></p>
   <div class="row" style="justify-content:flex-end"><button id="helpClose" class="primary" data-i18n="btn.close"></button></div>
+</div></div>
+
+<div class="modal" id="pickModal"><div class="mcard" style="width:min(560px,92vw)">
+  <h2 id="pickTitle"></h2>
+  <p id="pickText" style="white-space:pre-line;line-height:1.7"></p>
+  <div class="row" style="justify-content:flex-end;gap:8px"><button id="pickCancel" data-i18n="btn.cancel"></button><button id="pickGo" class="primary" data-i18n="set.chooseFolder"></button></div>
 </div></div>
 
 <script>/*! xlsx.js (C) 2013-present SheetJS -- http://sheetjs.com */
@@ -545,6 +562,9 @@ en: {
   "stage.fmtFail":"Could not read this file's formatting ({err}).", "stage.pageFail":"The page view could not be drawn for this file. The formatting summary above is still read from the file itself.",
   "stage.heic":"Converting iPhone photo…", "stage.noPreviewType":"This file type can't be previewed here yet.", "stage.noPreview":"No preview for this file type.",
   "stage.readFail":"This file could not be read", "stage.moved":" (was it moved or deleted?)",
+  "pick.title":"Choose a folder for “{name}”", "msg.clickAgain":"The browser did not let the folder window open. Please click the class again to choose its folder.",
+  "stage.openingPpt":"Opening PowerPoint file…", "stage.pptFail":"The slides could not be drawn for this file.", "stage.slideN":"Slide {n} of {total}", "stage.noSlides":"This presentation has no slides.",
+  "stage.pptChart":"Chart (open the file to see it)", "stage.pptDiagram":"SmartArt diagram (open the file to see it)", "stage.pptObject":"Embedded object (open the file to see it)",
   "btn.openWord":"Open in Word (W)", "btn.openTab":"Open in a new tab (O)", "btn.download":"Download (D)",
   "fmt.marginsAll":"margins {v} all round", "fmt.marginsEach":"margins T {t} · R {r} · B {b} · L {l}", "fmt.marginsUnknown":"margins ?", "fmt.paperUnknown":"paper ?", "fmt.landscape":" landscape",
   "fmt.japanese":"Japanese:", "fmt.spacing":"spacing", "fmt.words":"{n} words", "fmt.jchars":" · {n} Japanese characters", "fmt.page1":"1 page in Word", "fmt.pages":"{n} pages in Word",
@@ -690,6 +710,9 @@ ja: {
   "stage.fmtFail":"このファイルの書式を読み取れませんでした（{err}）。", "stage.pageFail":"このファイルはページ表示できませんでした。上の書式情報はファイルから直接読み取ったものです。",
   "stage.heic":"iPhone の写真を変換しています…", "stage.noPreviewType":"この種類のファイルはまだプレビューできません。", "stage.noPreview":"このファイル形式はプレビューできません。",
   "stage.readFail":"このファイルを読み込めませんでした", "stage.moved":"（移動または削除されましたか？）",
+  "pick.title":"「{name}」のフォルダを選択", "msg.clickAgain":"ブラウザがフォルダ選択画面を開けませんでした。もう一度授業をクリックして、フォルダを選んでください。",
+  "stage.openingPpt":"PowerPoint ファイルを開いています…", "stage.pptFail":"このファイルのスライドを表示できませんでした。", "stage.slideN":"スライド {n} / {total}", "stage.noSlides":"このプレゼンテーションにはスライドがありません。",
+  "stage.pptChart":"グラフ（ファイルを開いて確認してください）", "stage.pptDiagram":"SmartArt 図（ファイルを開いて確認してください）", "stage.pptObject":"埋め込みオブジェクト（ファイルを開いて確認してください）",
   "btn.openWord":"Word で開く (W)", "btn.openTab":"新しいタブで開く (O)", "btn.download":"ダウンロード (D)",
   "fmt.marginsAll":"余白 上下左右 {v}", "fmt.marginsEach":"余白 上 {t}・右 {r}・下 {b}・左 {l}", "fmt.marginsUnknown":"余白 ?", "fmt.paperUnknown":"用紙 ?", "fmt.landscape":" 横",
   "fmt.japanese":"和文：", "fmt.spacing":"行間", "fmt.words":"{n} 語", "fmt.jchars":"・日本語 {n} 字", "fmt.page1":"Word で 1 ページ", "fmt.pages":"Word で {n} ページ",
@@ -924,6 +947,20 @@ async function pickClassFolder(cls){
   await idb.set("dir:" + cls.id, h);
   return h;
 }
+// The browser only opens a folder window straight after a click, so the explanation is shown in our own
+// dialog and its button opens the picker (a browser alert() first would use up that click on slow readers).
+let pickWait = null, pickCls = null;
+function askClassFolder(cls){
+  return new Promise((res, rej) => {
+    pickWait = {res, rej}; pickCls = cls;
+    $("pickTitle").textContent = t("pick.title", {name: cls.name});
+    $("pickText").textContent = t("msg.chooseFolder", {name: cls.name});
+    $("pickModal").classList.add("open"); $("pickGo").focus();
+  });
+}
+function endPick(h, err){ const w = pickWait; pickWait = null; $("pickModal").classList.remove("open"); if (w){ if (err) w.rej(err); else w.res(h) } }
+$("pickGo").addEventListener("click", () => { pickClassFolder(pickCls).then(h => endPick(h), err => endPick(null, err)) });
+$("pickCancel").addEventListener("click", () => endPick(null));
 async function resolveLuna(h){
   if (/luna/i.test(h.name)) return h;
   for await (const [name, sub] of h.entries()){
@@ -941,8 +978,8 @@ async function openClass(cls, repick=false){
   try{
     let h = repick ? null : await idb.get("dir:" + cls.id);
     if (!h){
-      alert(t("msg.chooseFolder", {name: cls.name}));
-      h = await pickClassFolder(cls);
+      h = await askClassFolder(cls);
+      if (!h) return;
     }
     if (!(await verify(h))){ flash(t("msg.noPermission")); return; }
     const luna = await resolveLuna(h);
@@ -951,6 +988,7 @@ async function openClass(cls, repick=false){
     await showAssignments();
   }catch(e){
     if (e.name === "AbortError") return;
+    if (e.name === "SecurityError"){ alert(t("msg.clickAgain")); return; }
     if (e.name === "NotFoundError"){ alert(t("msg.folderGone", {name: cls.name})); await idb.del("dir:" + cls.id); return openClass(cls, true); }
     console.error(e); alert(t("msg.openFail", {err: e.message}));
   }
@@ -1665,6 +1703,13 @@ async function render(f){
         if (stale()) return;
         fitDocx();
       }catch(err){ console.error(err); if (!stale()) host.innerHTML = `<div class="msg">${esc(t("stage.pageFail"))}<br><button onclick="openInWord()">${esc(t("btn.openWord"))}</button></div>`; }
+    } else if (["pptx","ppsx","pptm"].includes(e)){
+      st.innerHTML = `<div class="pptxhost" id="pptxHost"><div class="msg">${esc(t("stage.openingPpt"))}</div></div>`;
+      const buf = await (await fileOf(f)).arrayBuffer(); if (stale()) return;
+      pptxUrls.splice(0).forEach(u => URL.revokeObjectURL(u));
+      const host = $("pptxHost");
+      try{ await pptxRender(buf, host, stale) }
+      catch(err){ console.error(err); if (!stale()) host.innerHTML = cantShow(f, t("stage.pptFail")) }
     } else if (["xlsx","xls","ods"].includes(e)){
       const wb = XLSX.read(await (await fileOf(f)).arrayBuffer()); if (stale()) return;
       st.innerHTML = `<div class="center" style="flex-direction:column">` + wb.SheetNames.map(n => `<h4>${esc(n)}</h4>` + XLSX.utils.sheet_to_html(wb.Sheets[n])).join("") + `</div>`;
@@ -1676,7 +1721,7 @@ async function render(f){
       const u = await heicUrl(f); if (stale()) return;
       st.innerHTML = `<div class="center"><img id="theImg" src="${u}" alt=""></div>`;
     } else {
-      st.innerHTML = cantShow(f, (e==="doc"||e==="pptx"||e==="ppt") ? t("stage.noPreviewType") : t("stage.noPreview"));
+      st.innerHTML = cantShow(f, (e==="doc"||e==="ppt") ? t("stage.noPreviewType") : t("stage.noPreview"));
     }
   }catch(err){ console.error(err); if (!stale()) st.innerHTML = cantShow(f, t("stage.readFail") + (err && /NotFound/.test(err.name) ? t("stage.moved") : "") + (lang === "ja" ? "。" : ".")); }
 }
@@ -1695,6 +1740,269 @@ async function heicUrl(f){
   loadHeic();
   const blob = await HeicTo({blob: await fileOf(f), type:"image/jpeg", quality:0.92});
   const u = URL.createObjectURL(blob); heicCache.set(f, u); return u;
+}
+/* --- PowerPoint (.pptx): slides drawn from the file's own XML (text, pictures, shapes, tables) --- */
+const pptxUrls = [], PPX = 9525;   // EMU per CSS pixel
+let pptxFit = true;
+function pEls(el, name){ return el ? [...el.children].filter(c => c.localName === name) : [] }
+function pEl(el, ...path){ for (const n of path){ if (!el) return null; el = [...el.children].find(c => c.localName === n) || null } return el }
+function pAttr(el, a){ return el ? el.getAttribute(a) : null }
+function pRid(el, a){ if (!el) return null; for (const at of el.attributes) if (at.localName === a && /relationships/.test(at.namespaceURI || "")) return at.value; return null }
+function fitPptx(){
+  const host = $("pptxHost"); if (!host) return;
+  const avail = host.clientWidth - 40;
+  host.querySelectorAll(".pslidewrap").forEach(w => { const sw = parseFloat(w.querySelector(".pslide").style.width); w.style.zoom = pptxFit ? Math.min(avail / sw, 1.6).toFixed(3) : 1 });
+}
+window.addEventListener("resize", () => fitPptx());
+async function pptxRender(buf, host, stale){
+  const zip = await JSZip.loadAsync(buf);
+  const xml = async path => { const f = zip.file(path); return f ? new DOMParser().parseFromString(await f.async("text"), "application/xml") : null };
+  const resolve = (base, target) => { if (target.startsWith("/")) return target.slice(1); const parts = base.split("/").slice(0, -1); for (const s of target.split("/")){ if (s === "..") parts.pop(); else if (s && s !== ".") parts.push(s) } return parts.join("/") };
+  const relsOf = async path => { const i = path.lastIndexOf("/"); const d = await xml(path.slice(0, i) + "/_rels/" + path.slice(i + 1) + ".rels"); const m = {}; if (d) for (const r of d.documentElement.children) m[r.getAttribute("Id")] = {type: r.getAttribute("Type") || "", target: r.getAttribute("TargetMode") === "External" ? null : resolve(path, r.getAttribute("Target") || "")}; return m };
+  const cache = new Map();
+  const part = path => { if (!path) return null; if (!cache.has(path)) cache.set(path, (async () => ({path, doc: await xml(path), rels: await relsOf(path)}))()); return cache.get(path) };
+  const linked = (p, re) => { const r = p && Object.values(p.rels).find(r => re.test(r.type) && r.target); return r ? r.target : null };
+  const pres = await part("ppt/presentation.xml");
+  if (!pres.doc) throw new Error("not a PowerPoint file");
+  const root = pres.doc.documentElement, sz = pEl(root, "sldSz");
+  const W = (+pAttr(sz, "cx") || 12192000) / PPX, H = (+pAttr(sz, "cy") || 6858000) / PPX;
+  const slides = pEls(pEl(root, "sldIdLst"), "sldId").map(s => pres.rels[pRid(s, "id")]).filter(r => r && r.target).map(r => r.target);
+  if (stale()) return;
+  host.innerHTML = slides.length ? "" : `<div class="msg">${esc(t("stage.noSlides"))}</div>`;
+  const imgs = new Map();
+  for (let n = 0; n < slides.length; n++){
+    const slide = await part(slides[n]); if (stale()) return;
+    if (!slide.doc) continue;
+    const layout = await part(linked(slide, /slideLayout$/)), master = await part(linked(layout, /slideMaster$/)), theme = await part(linked(master, /theme$/));
+    if (stale()) return;
+    const ctx = {zip, slide, layout, master, theme, imgs, presDefault: pEl(root, "defaultTextStyle")};
+    const wrap = document.createElement("div"); wrap.className = "pslidewrap";
+    wrap.innerHTML = `<div class="pslidenum">${esc(t("stage.slideN", {n: n + 1, total: slides.length}))}</div>`;
+    const el = document.createElement("div"); el.className = "pslide"; el.style.width = W + "px"; el.style.height = H + "px";
+    await pBackground(ctx, el);
+    const showMaster = src => !src || !src.doc || src.doc.documentElement.getAttribute("showMasterSp") !== "0";
+    if (showMaster(slide)){
+      if (master && master.doc && showMaster(layout)) await pTree(ctx, master, pEl(master.doc.documentElement, "cSld", "spTree"), el, null, true);
+      if (layout && layout.doc) await pTree(ctx, layout, pEl(layout.doc.documentElement, "cSld", "spTree"), el, null, true);
+    }
+    await pTree(ctx, slide, pEl(slide.doc.documentElement, "cSld", "spTree"), el, null, false);
+    if (stale()) return;
+    wrap.appendChild(el); host.appendChild(wrap); fitPptx();
+  }
+}
+function pMods(c, hex){
+  let r = parseInt(hex.slice(0, 2), 16) || 0, g = parseInt(hex.slice(2, 4), 16) || 0, b = parseInt(hex.slice(4, 6), 16) || 0, a = 1;
+  for (const m of c.children){
+    const v = +m.getAttribute("val") / 100000;
+    if (m.localName === "lumMod" || m.localName === "shade"){ r *= v; g *= v; b *= v }
+    else if (m.localName === "lumOff"){ r += 255 * v; g += 255 * v; b += 255 * v }
+    else if (m.localName === "tint"){ r = 255 - (255 - r) * v; g = 255 - (255 - g) * v; b = 255 - (255 - b) * v }
+    else if (m.localName === "alpha") a = v;
+  }
+  const k = x => Math.max(0, Math.min(255, Math.round(x)));
+  return `rgba(${k(r)},${k(g)},${k(b)},${a})`;
+}
+function pColor(ctx, holder){
+  const c = holder && [...holder.children].find(x => /Clr$/.test(x.localName)); if (!c) return null;
+  let hex = null;
+  if (c.localName === "srgbClr") hex = c.getAttribute("val");
+  else if (c.localName === "sysClr") hex = c.getAttribute("lastClr") || (c.getAttribute("val") === "window" ? "FFFFFF" : "000000");
+  else if (c.localName === "prstClr") hex = {black:"000000", white:"FFFFFF", red:"FF0000", green:"008000", blue:"0000FF", yellow:"FFFF00", gray:"808080"}[c.getAttribute("val")] || "000000";
+  else if (c.localName === "schemeClr"){
+    let v = c.getAttribute("val"); if (v === "phClr") v = "tx1";
+    const map = ctx.master && ctx.master.doc && pEl(ctx.master.doc.documentElement, "clrMap");
+    v = (map && map.getAttribute(v)) || {tx1:"dk1", bg1:"lt1", tx2:"dk2", bg2:"lt2"}[v] || v;
+    const sch = ctx.theme && ctx.theme.doc && ctx.theme.doc.getElementsByTagNameNS("*", "clrScheme")[0];
+    const node = sch && pEl(sch, v);
+    hex = node ? (pAttr(pEl(node, "srgbClr"), "val") || pAttr(pEl(node, "sysClr"), "lastClr")) : null;
+  }
+  return hex ? pMods(c, hex) : null;
+}
+async function pImg(ctx, owner, blip){
+  const id = pRid(blip, "embed"), r = id && owner.rels[id]; if (!r || !r.target) return null;
+  if (ctx.imgs.has(r.target)) return ctx.imgs.get(r.target);
+  const f = ctx.zip.file(r.target);
+  const mime = {png:"image/png", jpg:"image/jpeg", jpeg:"image/jpeg", gif:"image/gif", bmp:"image/bmp", svg:"image/svg+xml", webp:"image/webp"}[extOf(r.target)];
+  if (!f || !mime) return null;
+  const u = URL.createObjectURL(new Blob([await f.async("arraybuffer")], {type: mime}));
+  pptxUrls.push(u); ctx.imgs.set(r.target, u); return u;
+}
+async function pFill(ctx, owner, spPr){
+  if (!spPr) return null;
+  if (pEl(spPr, "noFill")) return "none";
+  const s = pEl(spPr, "solidFill"); if (s) return pColor(ctx, s);
+  const g = pEl(spPr, "gradFill");
+  if (g){ const stops = pEls(pEl(g, "gsLst"), "gs").map(x => `${pColor(ctx, x) || "#fff"} ${+x.getAttribute("pos") / 1000}%`); return stops.length > 1 ? `linear-gradient(${stops.join(",")})` : null }
+  const b = pEl(spPr, "blipFill");
+  if (b){ const u = await pImg(ctx, owner, pEl(b, "blip")); return u ? `center / cover no-repeat url("${u}")` : null }
+  return null;
+}
+async function pBackground(ctx, el){
+  for (const src of [ctx.slide, ctx.layout, ctx.master]){
+    const bg = src && src.doc && pEl(src.doc.documentElement, "cSld", "bg"); if (!bg) continue;
+    const f = await pFill(ctx, src, pEl(bg, "bgPr")); if (f && f !== "none"){ el.style.background = f; return }
+    const c = pColor(ctx, pEl(bg, "bgRef")); if (c){ el.style.background = c; return }
+  }
+}
+function pPh(sp){ const nv = [...sp.children].find(c => /^nv/.test(c.localName)); return nv ? pEl(nv, "nvPr", "ph") : null }
+function pFindPh(src, ph){
+  if (!src || !src.doc || !ph) return null;
+  const norm = x => ({ctrTitle:"title", subTitle:"body", obj:"body"}[x] || x);
+  const type = ph.getAttribute("type") || "body", idx = ph.getAttribute("idx");
+  const all = [...src.doc.getElementsByTagNameNS("*", "sp")].filter(s => pPh(s));
+  const ty = s => pPh(s).getAttribute("type") || "body";
+  return (idx != null && all.find(s => pPh(s).getAttribute("idx") === idx)) || all.find(s => ty(s) === type) || all.find(s => norm(ty(s)) === norm(type)) || null;
+}
+function pXfrm(sp){ const pr = pEl(sp, "spPr") || pEl(sp, "grpSpPr"); return pEl(pr, "xfrm") || (sp.localName === "graphicFrame" ? pEl(sp, "xfrm") : null) }
+async function pTree(ctx, src, tree, parent, tf, decorOnly){
+  if (!tree) return;
+  for (const node of tree.children){
+    if (node.localName === "AlternateContent"){ const alt = pEl(node, "Fallback") || pEl(node, "Choice"); if (alt) for (const c of alt.children) await pShape(ctx, src, c, parent, tf, decorOnly); }
+    else await pShape(ctx, src, node, parent, tf, decorOnly);
+  }
+}
+function pFont(ctx, face){
+  if (!face) return null;
+  const m = /^\+(mj|mn)-(lt|ea|cs)$/.exec(face); if (!m) return face;
+  const th = ctx.theme && ctx.theme.doc, set = th && th.getElementsByTagNameNS("*", m[1] === "mj" ? "majorFont" : "minorFont")[0];
+  return pAttr(pEl(set, {lt:"latin", ea:"ea", cs:"cs"}[m[2]]), "typeface") || null;
+}
+function pRunCss(ctx, chain, scale, fallbackColor){
+  const find = a => chain.find(x => x.hasAttribute(a));
+  const szEl = find("sz"), px = (szEl ? +szEl.getAttribute("sz") / 100 : 18) * scale * 96 / 72;
+  let css = `font-size:${px.toFixed(1)}px;`;
+  const on = a => { const e = find(a); return e && /^(1|true)$/.test(e.getAttribute(a)) };
+  if (on("b")) css += "font-weight:bold;";
+  if (on("i")) css += "font-style:italic;";
+  const u = find("u"), st = find("strike");
+  const deco = [u && u.getAttribute("u") !== "none" ? "underline" : "", st && st.getAttribute("strike") !== "noStrike" ? "line-through" : ""].filter(Boolean);
+  if (deco.length) css += `text-decoration:${deco.join(" ")};`;
+  // a run's own colour wins, then the shape's theme text colour (e.g. white on a filled shape), then inherited defaults
+  const own = chain[0] && chain[0].localName !== "defRPr" ? pColor(ctx, pEl(chain[0], "solidFill")) : null;
+  const fillEl = chain.find(x => pEl(x, "solidFill")), color = own || fallbackColor || (fillEl && pColor(ctx, pEl(fillEl, "solidFill")));
+  if (color) css += `color:${color};`;
+  const face = tag => { const e = chain.find(x => pEl(x, tag)); return e ? pFont(ctx, pAttr(pEl(e, tag), "typeface")) : null };
+  const fams = [face("latin"), face("ea")].filter(Boolean).map(x => `'${x.replace(/['";<>]/g, "")}'`);
+  if (fams.length) css += `font-family:${fams.join(",")},sans-serif;`;
+  const bl = find("baseline"); if (bl && +bl.getAttribute("baseline")) css += `vertical-align:${+bl.getAttribute("baseline") > 0 ? "super" : "sub"};font-size:${(px * .7).toFixed(1)}px;`;
+  return {px, css};
+}
+const WINGDINGS = {"§":"▪", "Ø":"➢", "ü":"✓", "l":"●", "n":"■", "q":"❑", "v":"❖", "Ä":"➤", "o":"○", "Ü":"✓"};
+function pText(ctx, txBody, lstSrcs, kind, fallbackColor){
+  const scale = (+pAttr(pEl(txBody, "bodyPr", "normAutofit"), "fontScale") || 100000) / 100000;
+  const txs = ctx.master && ctx.master.doc && pEl(ctx.master.doc.documentElement, "txStyles");
+  const base = kind === "title" ? pEl(txs, "titleStyle") : kind === "body" ? pEl(txs, "bodyStyle") : (ctx.presDefault || pEl(txs, "otherStyle"));
+  const lists = [...lstSrcs.map(tb => pEl(tb, "lstStyle")), base].filter(Boolean);
+  let html = "", num = 0;
+  for (const p of pEls(txBody, "p")){
+    const pPr = pEl(p, "pPr"), lvl = (+pAttr(pPr, "lvl") || 0) + 1;
+    const pChain = [pPr, ...lists.map(l => pEl(l, `lvl${lvl}pPr`))].filter(Boolean);
+    const rBase = pChain.map(x => pEl(x, "defRPr")).filter(Boolean);
+    const pick = a => pAttr(pChain.find(x => x.hasAttribute(a)), a);
+    let inner = "", maxPx = 0;
+    for (const r of p.children){
+      if (r.localName === "br"){ inner += "<br>"; continue }
+      if (r.localName !== "r" && r.localName !== "fld") continue;
+      const c = pRunCss(ctx, [pEl(r, "rPr"), ...rBase].filter(Boolean), scale, fallbackColor);
+      maxPx = Math.max(maxPx, c.px);
+      inner += `<span style="${esc(c.css)}">${esc(pEl(r, "t") ? pEl(r, "t").textContent : "")}</span>`;
+    }
+    const end = pRunCss(ctx, [pEl(p, "endParaRPr"), ...rBase].filter(Boolean), scale, fallbackColor);
+    if (!maxPx) maxPx = end.px;
+    const bu = pChain.find(x => pEl(x, "buNone") || pEl(x, "buChar") || pEl(x, "buAutoNum"));
+    let bullet = "";
+    if (inner && bu && !pEl(bu, "buNone")){
+      if (pEl(bu, "buChar")){ const ch = pAttr(pEl(bu, "buChar"), "char") || "•", font = pAttr(pChain.map(x => pEl(x, "buFont")).find(Boolean), "typeface") || ""; bullet = /wingdings|symbol/i.test(font) ? (WINGDINGS[ch] || "•") : ch }
+      else bullet = (++num) + ".";
+    } else if (!pEl(bu, "buAutoNum")) num = 0;
+    const marL = (+pick("marL") || 0) / PPX, ind = (+pick("indent") || 0) / PPX;
+    const sb = pChain.map(x => pEl(x, "spcBef", "spcPts")).find(Boolean), mt = sb ? +sb.getAttribute("val") / 100 * 96 / 72 * scale : 0;
+    const lead = bullet ? `<span style="display:inline-block;${ind < 0 ? `margin-left:${ind}px;width:${-ind}px` : "margin-right:.4em"}">${esc(bullet)}</span>` : "";
+    const align = {ctr:"center", r:"right", just:"justify", dist:"justify"}[pick("algn")] || "left";
+    html += `<p style="text-align:${align};padding-left:${marL}px;${bullet ? "" : `text-indent:${ind}px;`}margin-top:${mt.toFixed(1)}px;font-size:${maxPx.toFixed(1)}px">${lead}${inner || "&#8203;"}</p>`;
+  }
+  return html;
+}
+async function pShape(ctx, src, sp, parent, tf, decorOnly){
+  const kind = sp.localName;
+  if (!["sp", "pic", "grpSp", "graphicFrame", "cxnSp"].includes(kind)) return;
+  const ph = pPh(sp);
+  if (decorOnly && ph) return;
+  let xf = pXfrm(sp), phChain = [];
+  if (ph){
+    const lp = pFindPh(ctx.layout, ph), mp = pFindPh(ctx.master, lp ? pPh(lp) : ph);
+    phChain = [lp && {owner: ctx.layout, sp: lp}, mp && {owner: ctx.master, sp: mp}].filter(Boolean);
+    if (!pEl(xf, "off")) xf = phChain.map(c => pXfrm(c.sp)).find(x => pEl(x, "off")) || null;
+  }
+  if (kind === "grpSp" && !pEl(xf, "off")){ await pTree(ctx, src, sp, parent, tf, decorOnly); return }
+  if (!pEl(xf, "off")) return;
+  let x = +pAttr(pEl(xf, "off"), "x"), y = +pAttr(pEl(xf, "off"), "y"), w = +pAttr(pEl(xf, "ext"), "cx") || 0, h = +pAttr(pEl(xf, "ext"), "cy") || 0;
+  if (tf){ x = tf.x + (x - tf.x0) * tf.sx; y = tf.y + (y - tf.y0) * tf.sy; w *= tf.sx; h *= tf.sy }
+  if (kind === "grpSp"){
+    const co = pEl(xf, "chOff"), ce = pEl(xf, "chExt");
+    const ntf = co && ce ? {x, y, x0: +pAttr(co, "x"), y0: +pAttr(co, "y"), sx: w / (+pAttr(ce, "cx") || w || 1), sy: h / (+pAttr(ce, "cy") || h || 1)} : tf;
+    await pTree(ctx, src, sp, parent, ntf, decorOnly); return;
+  }
+  const d = document.createElement("div"); d.className = "pshape";
+  d.style.left = x / PPX + "px"; d.style.top = y / PPX + "px"; d.style.width = w / PPX + "px"; d.style.height = h / PPX + "px";
+  const rot = (+pAttr(xf, "rot") || 0) / 60000;
+  const flip = (pAttr(xf, "flipH") === "1" ? " scaleX(-1)" : "") + (pAttr(xf, "flipV") === "1" ? " scaleY(-1)" : "");
+  if (rot) d.style.transform = `rotate(${rot}deg)`;
+  if (kind === "pic"){
+    const u = await pImg(ctx, src, pEl(sp, "blipFill", "blip")); if (!u) return;
+    const sr = pEl(sp, "blipFill", "srcRect"), cr = a => (+pAttr(sr, a) || 0) / 100000;
+    const L = cr("l"), T = cr("t"), R = cr("r"), B = cr("b"), fw = Math.max(1 - L - R, .01), fh = Math.max(1 - T - B, .01);
+    d.style.overflow = "hidden"; if (flip) d.style.transform = (d.style.transform || "") + flip;
+    d.innerHTML = `<img src="${u}" alt="" style="left:${-L / fw * 100}%;top:${-T / fh * 100}%;width:${100 / fw}%;height:${100 / fh}%">`;
+    parent.appendChild(d); return;
+  }
+  if (kind === "graphicFrame"){
+    const gd = pEl(sp, "graphic", "graphicData"), tbl = pEl(gd, "tbl"), uri = pAttr(gd, "uri") || "";
+    if (tbl){
+      d.innerHTML = `<table class="ptbl">` + pEls(tbl, "tr").map(tr => "<tr>" + pEls(tr, "tc").filter(tc => !tc.hasAttribute("hMerge") && !tc.hasAttribute("vMerge")).map(tc => {
+        const span = (tc.getAttribute("gridSpan") ? ` colspan="${+tc.getAttribute("gridSpan")}"` : "") + (tc.getAttribute("rowSpan") ? ` rowspan="${+tc.getAttribute("rowSpan")}"` : "");
+        const bg = pColor(ctx, pEl(tc, "tcPr", "solidFill"));
+        return `<td${span}${bg ? ` style="background:${bg}"` : ""}>${pEl(tc, "txBody") ? pText(ctx, pEl(tc, "txBody"), [], "other", null) : ""}</td>`;
+      }).join("") + "</tr>").join("") + `</table>`;
+    } else d.innerHTML = `<div class="pobj">${esc(t(/chart/.test(uri) ? "stage.pptChart" : /diagram/.test(uri) ? "stage.pptDiagram" : "stage.pptObject"))}</div>`;
+    parent.appendChild(d); return;
+  }
+  const prs = [{owner: src, el: pEl(sp, "spPr")}, ...phChain.map(c => ({owner: c.owner, el: pEl(c.sp, "spPr")}))].filter(c => c.el);
+  const style = pEl(sp, "style");
+  let fill = null; for (const c of prs){ fill = await pFill(ctx, c.owner, c.el); if (fill) break }
+  if (!fill && style){ const fr = pEl(style, "fillRef"); if (fr && +fr.getAttribute("idx") > 0) fill = pColor(ctx, fr) }
+  const ln = prs.map(c => pEl(c.el, "ln")).find(Boolean), noLine = ln && pEl(ln, "noFill");
+  let lc = null, lw = ln && +ln.getAttribute("w") ? +ln.getAttribute("w") / PPX : 0;
+  if (ln && !noLine) lc = pColor(ctx, pEl(ln, "solidFill"));
+  if (!lc && !noLine && style){ const lr = pEl(style, "lnRef"); if (lr && +lr.getAttribute("idx") > 0) lc = pColor(ctx, lr) }
+  const geom = pAttr(prs.map(c => pEl(c.el, "prstGeom")).find(Boolean), "prst") || "rect";
+  if (kind === "cxnSp" || geom === "line" || /Connector/i.test(geom)){
+    if (!lc) return;
+    if (flip) d.style.transform = (d.style.transform || "") + flip;
+    d.innerHTML = `<svg width="100%" height="100%" viewBox="0 0 ${Math.max(w / PPX, 1)} ${Math.max(h / PPX, 1)}" preserveAspectRatio="none" style="overflow:visible;display:block"><line x1="0" y1="0" x2="${w / PPX}" y2="${h / PPX}" stroke="${lc}" stroke-width="${Math.max(lw, 1)}"/></svg>`;
+    parent.appendChild(d); return;
+  }
+  if (fill && fill !== "none") d.style.background = fill;
+  if (lc) d.style.border = `${Math.max(lw, .75)}px solid ${lc}`;
+  if (geom === "ellipse") d.style.borderRadius = "50%";
+  else if (/roundRect/.test(geom)) d.style.borderRadius = Math.min(w, h) / PPX * .16 + "px";
+  const tb = pEl(sp, "txBody");
+  if (tb && tb.textContent.trim()){
+    const tbs = [tb, ...phChain.map(c => pEl(c.sp, "txBody"))].filter(Boolean);
+    const bps = tbs.map(x => pEl(x, "bodyPr")).filter(Boolean), bp = a => pAttr(bps.find(x => x.hasAttribute(a)), a);
+    const ins = (a, def) => (bp(a) != null ? +bp(a) : def) / PPX;
+    const phType = ph ? (ph.getAttribute("type") || "body") : null;
+    const tkind = !ph ? "other" : /^(title|ctrTitle)$/.test(phType) ? "title" : /^(dt|ftr|sldNum)$/.test(phType) ? "other" : "body";
+    const tx = document.createElement("div"); tx.className = "ptext";
+    tx.style.padding = `${ins("tIns", 45720)}px ${ins("rIns", 91440)}px ${ins("bIns", 45720)}px ${ins("lIns", 91440)}px`;
+    tx.style.justifyContent = {ctr:"center", b:"flex-end"}[bp("anchor")] || "flex-start";
+    if (bp("wrap") === "none") tx.style.whiteSpace = "nowrap";
+    if (/^(vert|eaVert|vert270|wordArtVert)$/.test(bp("vert") || "")) tx.style.writingMode = "vertical-rl";
+    tx.innerHTML = pText(ctx, tb, tbs, tkind, style ? pColor(ctx, pEl(style, "fontRef")) : null);
+    d.appendChild(tx);
+  }
+  if (!d.style.background && !d.style.border && !d.childNodes.length) return;
+  parent.appendChild(d);
 }
 /* --- Word --- */
 let showFmtDetail = false, docxFit = true;
@@ -1945,7 +2253,7 @@ function openGuide(section){
   const target = section && document.getElementById("h-" + section);
   card.scrollTop = target ? target.offsetTop - 60 : 0;
 }
-function closeModals(){ document.querySelectorAll(".modal").forEach(m => m.classList.remove("open")) }
+function closeModals(){ document.querySelectorAll(".modal").forEach(m => m.classList.remove("open")); if (pickWait) endPick(null) }
 $("settingsBtn").addEventListener("click", openSettings);
 $("settingsCancel").addEventListener("click", closeModals);
 $("settingsSave").addEventListener("click", () => {
@@ -2011,7 +2319,7 @@ document.addEventListener("keydown", e => {
   else if (k === "c"){ e.preventDefault(); const c = $("comment"); c.focus(); c.setSelectionRange(c.value.length, c.value.length) }
   else if (k === "p"){ togglePaper() }
   else if (k === "f"){ $("flagBtn").classList.toggle("on"); save() }
-  else if (k === "z"){ if ($("docxHost")){ docxFit = !docxFit; fitDocx() } else { imgState.actual = !imgState.actual; applyImg() } }
+  else if (k === "z"){ if ($("docxHost")){ docxFit = !docxFit; fitDocx() } else if ($("pptxHost")){ pptxFit = !pptxFit; fitPptx() } else { imgState.actual = !imgState.actual; applyImg() } }
   else if (k === "i"){ if ($("fmtDetail")) toggleFmtDetail() }
   else if (k === "w"){ openInWord() }
   else if (k === "r"){ imgState.rot = (imgState.rot + 90) % 360; applyImg() }
