@@ -523,7 +523,7 @@ en: {
   "home.browserWarn":"This browser can't work with folders. Please open this page in Google Chrome or Microsoft Edge.",
   "home.folder":"Folder: {name}", "home.noFolder":"Folder not chosen yet. You'll be asked once.",
   "home.welcomeTitle":"Welcome!", "home.welcomeStart":"Start by adding the classes you grade.",
-  "home.welcomeBody":"For each class you'll choose a folder on your computer (for example, the class's own folder), and the grader makes a <b>LUNA Assignments</b> folder inside it. For each assignment, put two things from LUNA in that folder: the students' submissions (<b>Batch Download</b>, a .zip file; the grader unzips it for you) and the grading template (<b>Comment and Grade → Download Format</b>).",
+  "home.welcomeBody":"For each class you'll choose a folder on your computer (for example, the class's own folder), and the grader makes a <b>[class name] LUNA Assignments</b> folder inside it. For each assignment, put two things from LUNA in that folder: the students' submissions (<b>Batch Download</b>, a .zip file; the grader unzips it for you) and the grading template (<b>Comment and Grade → Download Format</b>).",
   "home.shotCaption":"On the assignment's page in LUNA: <b>Download</b> (under Batch Download, after clicking “Download all submissions”) and <b>Download Format</b> (under Comment and Grade).",
   "home.stepGuide":"Step-by-step guide", "home.addClasses":"Add classes",
   "privacy.short":"<b>🔒 Everything stays on this computer.</b> Student files and grades are never sent anywhere. The browser locks this page so that it cannot connect to the internet at all, and it works with Wi-Fi turned off.",
@@ -538,11 +538,11 @@ en: {
   "as.noBatch":"students' files not downloaded yet (Batch Download)", "as.noFormat":"grading template not downloaded yet (Comment and Grade → Download Format)", "as.done":"done",
   "as.uploadFile":"Upload file {id}",
   "msg.chromeOnly":"Please open this page in Google Chrome or Microsoft Edge.",
-  "msg.chooseFolder":"Choose where to keep the grading files for “{name}” (for example, that class's folder on your computer).\n\nA folder called “LUNA Assignments” will be made inside it for you. That's where LUNA's downloads for this class go. You only need to do this once.",
+  "msg.chooseFolder":"Choose where to keep the grading files for “{name}” (for example, that class's folder on your computer).\n\nA folder called “{folder}” will be made inside it for you (several classes can share the same folder). That's where LUNA's downloads for this class go. You only need to do this once.",
   "msg.noPermission":"Permission to use the folder was not given.",
   "msg.folderGone":"The folder for “{name}” can't be found any more (was it moved or renamed?). Please choose it again.",
   "msg.openFail":"Could not open the folder: {err}",
-  "msg.madeLuna":"Made a “LUNA Assignments” folder inside “{name}”. Put this class's LUNA downloads there.",
+  "msg.madeLuna":"Made a “{folder}” folder inside “{name}”. Put this class's LUNA downloads there.",
   "msg.notDownloaded":"The student files for this assignment haven't been downloaded into the folder yet.",
   "hdr.backTitle":"Back to assignments (Esc twice)", "hdr.save":"Save LUNA upload file", "hdr.exportCsv":"Export CSV", "hdr.exportXlsx":"Export Excel",
   "hdr.settings":"Settings", "hdr.shortcutsTitle":"Keyboard shortcuts (?)", "hdr.local":"🔒 Local only", "hdr.localTitle":"Nothing leaves this computer: this page cannot connect to the internet.",
@@ -584,7 +584,7 @@ en: {
   "up.check":"\n\nPlease check:\n• ", "up.badScore":"{id}: score “{sc}” is not a number of 0 or more (left blank)", "up.longComment":"{id}: comment is longer than 1300 characters (it was cut)",
   "up.fail":"Could not make the upload file: {err}", "up.noCols":"Could not find the Score / Feedback Comments columns in {file}", "up.noSheet":"This download has no LUNA spreadsheet inside it.",
   "set.title":"Settings", "set.classes":"Classes", "set.addClass":"+ Add a class",
-  "set.classesHint":"Each class remembers one folder (for example, the class's own folder). The grader makes a “LUNA Assignments” folder inside it for LUNA's downloads.",
+  "set.classesHint":"Each class remembers one folder (for example, the class's own folder). The grader makes a “[class name] LUNA Assignments” folder inside it for LUNA's downloads.",
   "set.scoresBank":"Scores and comment bank", "set.for":"Settings for",
   "set.forHint":"Each class can have its own maximum score, quick scores and comment bank. A class with nothing of its own uses the default.",
   "set.max":"Maximum score", "set.maxPh":"e.g. 10 (leave empty for none)", "set.quick":"Quick scores", "set.quickPh":"e.g. 10, 8, 6, 4, 0", "set.quickHint":"Comma-separated. The first nine are assigned to keys 1–9.",
@@ -616,7 +616,7 @@ en: {
 <li>Use <b>Google Chrome</b> or <b>Microsoft Edge</b> on a Mac or Windows computer.</li>
 <li>On the start screen, click <b>Edit classes and settings</b> → <b>+ Add a class</b>, enter each class name, and click <b>Save</b>.</li>
 <li>The first time you open a class, choose a folder for it (usually that class's folder on your computer). When the browser asks, allow it to view and edit files there.</li>
-<li>A folder called <b>LUNA Assignments</b> is made inside it automatically. All of that class's LUNA downloads go there.</li>
+<li>A folder called <b>[class name] LUNA Assignments</b> is made inside it automatically. All of that class's LUNA downloads go there.</li>
 </ol>
 
 <h3 id="h-download">Downloading an assignment from LUNA</h3>
@@ -624,7 +624,7 @@ en: {
 __SHOT__
 <ol>
 <li><b>Students' work:</b> under <b>Batch Download</b>, click <b>Download all submissions</b>, then click the <b>Download (date and time)</b> link that appears. You get a <b>.zip</b> file.</li>
-<li><b>Save the .zip in the class's <b>LUNA Assignments</b> folder.</b> You don't need to unzip it: the next time you open the class, the grader unzips it for you and deletes the .zip.</li>
+<li><b>Save the .zip in the class's <b>[class name] LUNA Assignments</b> folder.</b> You don't need to unzip it: the next time you open the class, the grader unzips it for you and deletes the .zip.</li>
 <li><b>Grading template:</b> under <b>Comment and Grade</b>, click <b>Download Format</b> (a file like <code>…assignment_comment_format_250565.xlsx</code>).</li>
 <li><b>Save the template in the same LUNA Assignments folder</b> (or inside the assignment's folder). It also lists the students who didn't submit, so you can grade paper submissions.</li>
 </ol>
@@ -671,7 +671,7 @@ ja: {
   "home.browserWarn":"このブラウザではフォルダを扱えません。Google Chrome または Microsoft Edge で開いてください。",
   "home.folder":"フォルダ：{name}", "home.noFolder":"フォルダ未設定（初回に選択します）",
   "home.welcomeTitle":"ようこそ！", "home.welcomeStart":"まず、採点する授業を登録してください。",
-  "home.welcomeBody":"授業ごとにパソコン上のフォルダ（例：その授業のフォルダ）を選ぶと、その中に <b>LUNA Assignments</b> フォルダが自動で作成されます。課題ごとに、LUNA から次の2つをそのフォルダに入れてください：学生の提出物（<b>Batch Download</b>。zip ファイルのままで構いません。自動で解凍されます）と、採点用テンプレート（<b>Comment and Grade → Download Format</b>）。",
+  "home.welcomeBody":"授業ごとにパソコン上のフォルダ（例：その授業のフォルダ）を選ぶと、その中に <b>［授業名］ LUNA Assignments</b> フォルダが自動で作成されます。課題ごとに、LUNA から次の2つをそのフォルダに入れてください：学生の提出物（<b>Batch Download</b>。zip ファイルのままで構いません。自動で解凍されます）と、採点用テンプレート（<b>Comment and Grade → Download Format</b>）。",
   "home.shotCaption":"LUNA の課題ページで、<b>Download</b>（Batch Download 欄。「Download all submissions」を押すと表示されます）と <b>Download Format</b>（Comment and Grade 欄）をクリックします。",
   "home.stepGuide":"手順を詳しく見る", "home.addClasses":"授業を登録する",
   "privacy.short":"<b>🔒 すべてこのパソコンの中で処理されます。</b>学生のファイルや採点結果がどこかに送信されることはありません。このページはブラウザによってインターネットへの接続が一切できないよう制限されており、Wi-Fi をオフにしても使えます。",
@@ -686,11 +686,11 @@ ja: {
   "as.noBatch":"学生の提出物がまだありません（Batch Download）", "as.noFormat":"採点用テンプレートがまだありません（Comment and Grade → Download Format）", "as.done":"完了",
   "as.uploadFile":"アップロード用ファイル {id}",
   "msg.chromeOnly":"Google Chrome または Microsoft Edge で開いてください。",
-  "msg.chooseFolder":"「{name}」の採点用ファイルを置く場所を選んでください（例：パソコン上のその授業のフォルダ）。\n\nその中に「LUNA Assignments」フォルダが自動で作成されます。この授業の LUNA からのダウンロードは、そこに入れてください。この操作は最初の1回だけです。",
+  "msg.chooseFolder":"「{name}」の採点用ファイルを置く場所を選んでください（例：パソコン上のその授業のフォルダ）。\n\nその中に「{folder}」フォルダが自動で作成されます（複数の授業で同じフォルダを選んでもかまいません）。この授業の LUNA からのダウンロードは、そこに入れてください。この操作は最初の1回だけです。",
   "msg.noPermission":"フォルダの使用が許可されませんでした。",
   "msg.folderGone":"「{name}」のフォルダが見つかりません（移動したか、名前を変更しましたか？）。もう一度選んでください。",
   "msg.openFail":"フォルダを開けませんでした：{err}",
-  "msg.madeLuna":"「{name}」の中に「LUNA Assignments」フォルダを作成しました。この授業の LUNA からのダウンロードはここに入れてください。",
+  "msg.madeLuna":"「{name}」の中に「{folder}」フォルダを作成しました。この授業の LUNA からのダウンロードはここに入れてください。",
   "msg.notDownloaded":"この課題の学生の提出物が、まだフォルダにありません。",
   "hdr.backTitle":"課題一覧に戻る（Esc を2回）", "hdr.save":"LUNA アップロード用ファイルを保存", "hdr.exportCsv":"CSV に書き出し", "hdr.exportXlsx":"Excel に書き出し",
   "hdr.settings":"設定", "hdr.shortcutsTitle":"キーボードショートカット (?)", "hdr.local":"🔒 ローカル処理", "hdr.localTitle":"データはこのパソコンの外に出ません（このページはインターネットに接続できません）。",
@@ -732,7 +732,7 @@ ja: {
   "up.check":"\n\n確認してください：\n• ", "up.badScore":"{id}：点数「{sc}」は 0 以上の数値ではないため空欄にしました", "up.longComment":"{id}：コメントが 1300 字を超えたため切り詰めました",
   "up.fail":"アップロード用ファイルを作成できませんでした：{err}", "up.noCols":"{file} に「得点」/「フィードバックコメント」（Score / Feedback Comments）の列が見つかりません", "up.noSheet":"このダウンロードには LUNA のスプレッドシートが含まれていません。",
   "set.title":"設定", "set.classes":"授業", "set.addClass":"+ 授業を追加",
-  "set.classesHint":"授業ごとにフォルダを1つ記憶します（例：その授業のフォルダ）。その中に、LUNA からのダウンロード用の「LUNA Assignments」フォルダが作成されます。",
+  "set.classesHint":"授業ごとにフォルダを1つ記憶します（例：その授業のフォルダ）。その中に、LUNA からのダウンロード用の「［授業名］ LUNA Assignments」フォルダが作成されます。",
   "set.scoresBank":"点数とコメントバンク", "set.for":"設定する授業",
   "set.forHint":"授業ごとに、最大点・クイック採点・コメントバンクを設定できます。個別の設定がない授業には「既定」の設定が使われます。",
   "set.max":"最大点", "set.maxPh":"例：10（空欄なら上限なし）", "set.quick":"クイック採点", "set.quickPh":"例：10, 8, 6, 4, 0", "set.quickHint":"カンマ区切り。最初の9つが 1〜9 キーに割り当てられます。",
@@ -764,7 +764,7 @@ ja: {
 <li>Mac または Windows の <b>Google Chrome</b> か <b>Microsoft Edge</b> を使います。</li>
 <li>最初の画面で <b>授業と設定を編集</b> → <b>+ 授業を追加</b> から授業名を入力し、<b>保存</b> を押します。</li>
 <li>授業を初めて開くときに、その授業のフォルダ（通常はパソコン上のその授業のフォルダ）を選びます。ブラウザに確認されたら、ファイルの表示と編集を許可してください。</li>
-<li>その中に <b>LUNA Assignments</b> フォルダが自動で作成されます。この授業の LUNA からのダウンロードは、すべてここに入れます。</li>
+<li>その中に <b>［授業名］ LUNA Assignments</b> フォルダが自動で作成されます。この授業の LUNA からのダウンロードは、すべてここに入れます。</li>
 </ol>
 
 <h3 id="h-download">LUNA から課題をダウンロードする</h3>
@@ -772,7 +772,7 @@ ja: {
 __SHOT__
 <ol>
 <li><b>学生の提出物：</b>「Batch Download」の <b>Download all submissions</b> を押し、表示される <b>Download（日時）</b> のリンクをクリックします。<b>zip</b> ファイルがダウンロードされます。</li>
-<li><b>zip を授業の <b>LUNA Assignments</b> フォルダに保存</b>します。解凍は不要です。次にその授業を開いたときに自動で解凍され、zip は削除されます。</li>
+<li><b>zip を授業の <b>［授業名］ LUNA Assignments</b> フォルダに保存</b>します。解凍は不要です。次にその授業を開いたときに自動で解凍され、zip は削除されます。</li>
 <li><b>採点用テンプレート：</b>「Comment and Grade」の <b>Download Format</b> をクリックします（<code>…assignment_comment_format_250565.xlsx</code> のようなファイル）。</li>
 <li><b>テンプレートも同じ LUNA Assignments フォルダ</b>（または課題のフォルダの中）に保存します。未提出の学生もこのテンプレートから表示されるので、紙で提出された課題も採点できます。</li>
 </ol>
@@ -954,23 +954,30 @@ function askClassFolder(cls){
   return new Promise((res, rej) => {
     pickWait = {res, rej}; pickCls = cls;
     $("pickTitle").textContent = t("pick.title", {name: cls.name});
-    $("pickText").textContent = t("msg.chooseFolder", {name: cls.name});
+    $("pickText").textContent = t("msg.chooseFolder", {name: cls.name, folder: lunaFolderName(cls)});
     $("pickModal").classList.add("open"); $("pickGo").focus();
   });
 }
 function endPick(h, err){ const w = pickWait; pickWait = null; $("pickModal").classList.remove("open"); if (w){ if (err) w.rej(err); else w.res(h) } }
 $("pickGo").addEventListener("click", () => { pickClassFolder(pickCls).then(h => endPick(h), err => endPick(null, err)) });
 $("pickCancel").addEventListener("click", () => endPick(null));
-async function resolveLuna(h){
-  if (/luna/i.test(h.name)) return h;
-  for await (const [name, sub] of h.entries()){
-    if (sub.kind === "directory" && /luna/i.test(name) && /assign/i.test(name)) return sub;
-  }
-  for await (const [name, sub] of h.entries()){
-    if (sub.kind === "directory" && /luna/i.test(name)) return sub;
-  }
-  const made = await h.getDirectoryHandle("LUNA Assignments", {create:true});
-  flash(t("msg.madeLuna", {name: h.name}), 5000);
+// Each class's LUNA downloads go in "<class name> LUNA Assignments", so several classes can share one parent folder.
+function lunaFolderName(cls){
+  const n = String(cls && cls.name || "").replace(/[\\/:*?"<>|\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().replace(/[. ]+$/, "");
+  return (n ? n + " " : "") + "LUNA Assignments";
+}
+async function resolveLuna(h, cls){
+  const want = lunaFolderName(cls), norm = x => x.normalize("NFC").toLowerCase().replace(/\s+/g, " ").trim();
+  if (norm(h.name) === norm(want) || /^luna/i.test(h.name)) return h;      // the user picked the downloads folder itself
+  const subs = [];
+  for await (const [name, sub] of h.entries()) if (sub.kind === "directory") subs.push([name, sub]);
+  const mine = subs.find(([name]) => norm(name) === norm(want));
+  if (mine) return mine[1];
+  // older versions made a plain "LUNA Assignments" folder inside each class's own folder: keep using it
+  const legacy = subs.find(([name]) => /^luna/i.test(name) && /assign/i.test(name)) || subs.find(([name]) => /^luna/i.test(name));
+  if (legacy) return legacy[1];
+  const made = await h.getDirectoryHandle(want, {create:true});
+  flash(t("msg.madeLuna", {name: h.name, folder: want}), 5000);
   return made;
 }
 async function openClass(cls, repick=false){
@@ -982,7 +989,7 @@ async function openClass(cls, repick=false){
       if (!h) return;
     }
     if (!(await verify(h))){ flash(t("msg.noPermission")); return; }
-    const luna = await resolveLuna(h);
+    const luna = await resolveLuna(h, cls);
     if (!luna) return;
     mode = "class"; curClass = cls; lunaDir = luna; classRoot = h;
     await showAssignments();
@@ -2243,7 +2250,7 @@ async function renderClassEdit(){
 $("classEdit").addEventListener("input", e => { const i = e.target.dataset.ci; if (i != null){ draftClasses[+i].name = e.target.value; keepScopeFields(); renderScope(scope) } });
 $("classEdit").addEventListener("click", async e => {
   const p = e.target.dataset.pick, d = e.target.dataset.del;
-  if (p != null){ try{ const h = await pickClassFolder(draftClasses[+p]); await resolveLuna(h); renderClassEdit() }catch(err){} }
+  if (p != null){ try{ const h = await pickClassFolder(draftClasses[+p]); await resolveLuna(h, draftClasses[+p]); renderClassEdit() }catch(err){} }
   if (d != null && confirm(t("set.removeConfirm", {name: draftClasses[+d].name}))){ draftClasses.splice(+d, 1); renderClassEdit() }
 });
 $("addClass").addEventListener("click", () => { const id = "c" + Date.now().toString(36); keepScopeFields(); drafts[id] = Object.assign({}, drafts[""]); draftClasses.push({id, name:t("set.newClass")}); renderClassEdit(); renderScope(scope) });
